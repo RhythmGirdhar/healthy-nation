@@ -1,0 +1,167 @@
+# Azure deployment plan
+
+[Documentation index](README.md) | [Architecture](architecture.md) | [Deployment status](../.azure/deployment-plan.md)
+
+Prepared on 2026-11-30. This is a proposal, not permission to create resources, change DNS or publish the business website.
+
+## Recommendation
+
+Use **Azure Static Web Apps Standard** for `https://healthynation.co.in`. Keep the current Next.js static export and editable JSON. Do not add a running Next.js server, database, container, Azure Front Door or content editor for this release.
+
+Azure serves the generated pages, scripts and images. Meal selection stays in the customer's browser. The customer sends the request in WhatsApp, and the team confirms the order.
+
+```mermaid
+flowchart LR
+    A["Approved source and content"] --> B["Build and checks"]
+    B --> C["Azure Static Web Apps"]
+    C --> D["Customer at healthynation.co.in"]
+    D --> E["Customer sends a WhatsApp request"]
+```
+
+### The $150 credit needs a terms check
+
+The source of the credit is not confirmed. If it is the **Visual Studio monthly Azure benefit**, Microsoft limits it to individual development and testing. It must not fund this live business website. Its spending limit can also stop services when the credit runs out. See the [official credit terms](https://azure.microsoft.com/en-us/pricing/member-offers/credit-for-visual-studio-subscribers/).
+
+Use that benefit for development or test resources only. For the live site, select a subscription whose terms allow business production use, such as a separate pay-as-you-go subscription. If the credit comes from a different offer, check that offer before counting it toward the bill. Do not change subscription type, remove a spending limit or use an employer subscription without explicit approval.
+
+The site should be inexpensive without credits. There is no reason to spend the full allowance.
+
+## Scope and current evidence
+
+The owner selected Azure and requested `healthynation.co.in`. Domain control and the DNS provider still need verification. Leave `thehealthynation.in` unchanged unless a later decision approves its use.
+
+The current application already has:
+
+- Static export, trailing-slash routes and local images in `web/next.config.ts`.
+- A generated public menu snapshot at `/catalog.json`, not an application API.
+- Build-validated content and browser-side request checks.
+- No website checkout, payments, customer accounts or private order database.
+
+The existing local export contains **571 files and 18,800,037 bytes**, about 17.9 MiB. This is below the published Standard single-environment limit of 500 MB and 15,000 files. This measurement is not a new build result or proof that an Azure subscription has capacity.
+
+There are no Azure infrastructure definitions or deployment workflows. Make release packages only from committed, approved source revisions, including the white-background and web-logo changes.
+
+## Expected cost
+
+USD estimates before tax, based on public information checked on 2026-11-30. Confirm the selected subscription's price before creation.
+
+| Item | Expected cost | Decision |
+| --- | --- | --- |
+| One Static Web Apps Standard app | $9/month at the published East Asia retail rate | Recommended for the live business site. |
+| Managed HTTPS certificates | Included | No separate certificate purchase. |
+| Included transfer | 100 GB/month per subscription | Shared with other Static Web Apps in that subscription, not a separate allowance for each app. |
+| Transfer above the allowance | $0.20/GB at the checked East Asia rate | Monitor usage. |
+| Existing DNS provider | No new Azure DNS charge if retained | Preferred if it supports the required root-domain record. Existing provider fees still apply. |
+| Azure DNS, if required | Allow about $1/month initially | An allowance, not a quoted price. Check zone and query charges before use. |
+| GitHub build time and retained packages | Depends on repository plan and use | Check the included allowance; these charges are separate from Azure credits. |
+| Domain renewal | Existing registrar charge | Not included in hosting. |
+
+**Planning allowance: $10-15/month for hosting and optional DNS at low traffic**, excluding tax, domain renewal, GitHub overages and any new paid monitoring service. Recommend a $20 monthly Azure budget for these resources, with alerts at 50%, 80% and 100%. Budget alerts do not stop spending.
+
+The [public Retail Prices API](https://prices.azure.com/api/retail/prices?$filter=productName%20eq%20%27Static%20Web%20Apps%27%20and%20armRegionName%20eq%20%27eastasia%27) returned a $9 monthly Standard App rate. Other regions had different prices. The [pricing page](https://azure.microsoft.com/en-us/pricing/details/app-service/static/) and calculator remain the purchase references.
+
+The Free plan is useful for evaluation. Microsoft positions Standard for production and gives it a service-level agreement; Free has no such agreement and can stop serving the site when its transfer allowance is exceeded. A Free plan does not override restrictions on the Azure subscription itself.
+
+## Delivery stages
+
+### 1. Confirm ownership, billing and launch content
+
+Before any deployment:
+
+- Confirm the exact Azure subscription, its credit offer, production-use terms, available permissions and required policies.
+- Confirm resource location. East Asia is a candidate, not an approved selection. Static files use Azure's global delivery network; the resource location does not make this an India-only service.
+- Verify access to the current DNS host for `healthynation.co.in`. Record the current website records, certificates, mail records and DNSSEC settings before proposing changes.
+- Confirm the source branch for releases. Do not assume it is named `main` or connect an arbitrary working branch.
+- Get founder approval of content allowed in an online preview. A preview URL is public unless access protection is configured. Search blocking is not access protection.
+- Before business launch, confirm current prices, photo rights and matches, ingredients/allergen wording, delivery areas, times, fees and order-confirmation rules. Keep unconfirmed photos labelled and sample plans blocked. Do not turn missing facts into promises.
+
+**Output:** approved subscription and cost, verified DNS access, release branch, approved preview content and a separate list of remaining launch inputs.
+
+### 2. Prepare a small, repeatable release
+
+After approval to prepare files:
+
+1. Add one small Bicep template for the Static Web App. Keep account-specific values in parameters. Do not add `azd`, Docker or Terraform just to deploy one static app.
+2. Add `web/public/staticwebapp.config.json` so the build copies it to the root of `web/out`.
+3. Use a GitHub Actions workflow to install locked dependencies, run existing lint/type/unit checks, build and run browser checks. Use the supported Node.js version declared by the project.
+4. Record the source commit, content revision, configuration and checksum of each release package. Upload only the checked contents of `web/out`, not the repository, original uploads, local settings or documentation.
+5. Upload prebuilt files without a second hidden build. In the upload step, the app location is the output folder, the output location is empty, the app build is skipped and there is no API location. Mark the app as a static export so Azure does not select hybrid Next.js hosting.
+6. Start with owner-run releases. Apply GitHub environment approval rules if the repository's plan supports them. Keep deployment credentials out of untrusted pull-request runs.
+
+Use the Static Web Apps deployment credential in a protected GitHub secret, not source code or a general Azure administrator credential. Limit workflow permissions, pin third-party actions to reviewed revisions and rotate the credential if exposed. Do not give the deployment action a PR-comment token or add automatic PR replies.
+
+Production needs the confirmed origin wired into metadata, page canonical links, a sitemap and search settings. `NEXT_PUBLIC_SITE_URL` is documented but is not currently connected to the root metadata. Merely setting that value will not complete this work. Keep review builds out of search results. If preview and release settings differ, record those differences and check the final release package again.
+
+### 3. Test on an Azure URL first
+
+Deploy approved preview content to an Azure-provided URL before moving the domain. Use the same app's preview environments when suitable; they do not accept custom domains.
+
+Check Home, Menu, dish links opened directly, Plans, About, kitchen photos, FAQs, Catering and Request on desktop and phone screens. Verify:
+
+- Unknown pages return a real 404. Do not add a catch-all rewrite to the Home page.
+- HTML revalidates, and `/catalog.json` returns `Cache-Control: no-store`. The local preview server's headers do not configure Azure.
+- Only content-hashed scripts and styles receive long immutable caching. Fixed image filenames must be allowed to refresh after an update.
+- Basic security headers work. Test any content-security policy with the actual Next.js output before enforcing it; do not break scripts with an untested blanket rule.
+- Selection, reload, price-change review, sample-plan blocking and catalog failure handling still work.
+- WhatsApp drafts have the correct number and contents. Routine checks must not send messages.
+- Preview search blocking works and the founder has approved the visible content.
+
+**Output:** a review link, recorded results and an approved release revision. A working Azure URL is not permission to change DNS.
+
+### 4. Connect `healthynation.co.in`
+
+Make these changes only after explicit DNS and public-launch approval. Obtain actual validation tokens and target hostnames from the created Azure resource; never copy example values into DNS.
+
+| Name | Planned record or action |
+| --- | --- |
+| `healthynation.co.in` | Verify ownership with Azure's TXT record. Point the root name to Azure using the DNS provider's ALIAS, ANAME or CNAME-flattening support. |
+| `www.healthynation.co.in` | Add a CNAME to the generated Azure hostname and bind this name in Azure. |
+| Primary address | After HTTPS works, set `healthynation.co.in` as the Static Web App's default domain so the other bound names redirect to it. Check paths and query strings. |
+
+Keep the current DNS provider if it supports the required root record. If it does not, recommend moving **DNS hosting only** to Azure DNS with a root alias; there is no need to transfer the domain registration.
+
+A DNS-host move needs its own approval and record-by-record checks. Copy mail records, SPF, DKIM, DMARC, verification and certificate-authority records before changing name servers. Handle DNSSEC with the provider's migration procedure. Do not remove unrelated records.
+
+Avoid the simpler-looking root A-record option by default. Microsoft notes that it sends requests to a single regional host rather than the globally distributed service.
+
+Let Azure issue its managed HTTPS certificates. Check HTTP-to-HTTPS behavior, both hostnames, certificate validity and renewability before announcing the site. Leave the old service available during the change if one exists. DNS changes may take up to 72 hours to reach all users.
+
+### 5. Release and operate
+
+After final content approval and successful domain checks:
+
+- Publish the approved release package. Enable search only for approved public pages and verify canonical URLs on the real domain.
+- Check critical pages and request preparation immediately after release. Record the deployed source and menu revisions.
+- Watch transfer, Azure cost and deployment failures. Choose an owner and an independent HTTPS availability check; approve any added monitoring cost before setup. Do not add visitor tracking or record WhatsApp drafts.
+- Keep the last working package for rollback. A successful old release is not safe if its menu prices or availability are now wrong. In that case, publish an approved informational version with offer-specific sending disabled instead.
+- For a DNS failure, use the saved records to plan restoration. DNS restoration also takes time. Do not delete the app or alter mail records as a rollback step.
+
+For ordinary menu changes, keep the same path: edit JSON or approved photos, run checks, review, then release. The self-service owner screen remains a separate future feature.
+
+## Resource and capacity checks
+
+Plan for one resource group, one Standard Static Web App and one budget. Add one DNS zone only if the existing DNS provider is unsuitable.
+
+Published limits show that the measured file set fits the service. They do **not** show current account usage, regional availability, policy compliance or permission to create resources. Those checks remain blocked until a subscription and location are confirmed. The [deployment status record](../.azure/deployment-plan.md) lists the required checks.
+
+Do not add a database, storage account, Functions app, App Service plan, container registry, Front Door, Key Vault or application telemetry service to V1 without a concrete need. Managed hosting already serves the public files and certificates. No application-to-application identity is needed for this static site.
+
+## Effort and approvals
+
+Allow **about one working day of engineering time** for configuration, release automation and Azure checks once access and content are ready. This is an estimate, not completed work. DNS and certificate delays can extend the elapsed time; allow up to 72 hours for DNS propagation. Founder decisions and account eligibility have no confirmed completion date.
+
+The next implementation approval should cover file preparation and the proposed cost. Resource creation, DNS changes and the public release still require explicit approval. This plan has made none of those changes.
+
+## Sources
+
+Checked on 2026-11-30:
+
+- [Visual Studio Azure credit terms](https://azure.microsoft.com/en-us/pricing/member-offers/credit-for-visual-studio-subscribers/)
+- [Static Web Apps plans](https://learn.microsoft.com/en-us/azure/static-web-apps/plans) and [pricing](https://azure.microsoft.com/en-us/pricing/details/app-service/static/)
+- [Service limits](https://learn.microsoft.com/en-us/azure/static-web-apps/quotas)
+- [Next.js static deployment](https://learn.microsoft.com/en-us/azure/static-web-apps/nextjs#static-html-export)
+- [Build and prebuilt-upload settings](https://learn.microsoft.com/en-us/azure/static-web-apps/build-configuration)
+- [Routing, cache headers and response configuration](https://learn.microsoft.com/en-us/azure/static-web-apps/configuration)
+- [Root domain with an external DNS provider](https://learn.microsoft.com/en-us/azure/static-web-apps/apex-domain-external)
+- [Custom domains and certificate requirements](https://learn.microsoft.com/en-us/azure/static-web-apps/custom-domain)
+- [Default-domain redirects](https://learn.microsoft.com/en-us/azure/static-web-apps/custom-domain-default)

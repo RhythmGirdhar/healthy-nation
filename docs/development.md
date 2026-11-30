@@ -68,7 +68,7 @@ The build produces `web/out`. The start command is a small **local preview serve
 node scripts\serve-static.mjs --port 3001
 ```
 
-The eventual host must serve the generated routes/assets and revalidate `catalog.json` appropriately. Hosting, cache-header configuration at that host, and DNS have not been set up.
+The eventual host must serve the generated routes/assets and revalidate `catalog.json` appropriately. The [Azure deployment plan](deployment-plan.md) covers these requirements. Hosting, cache-header configuration at that host, and DNS have not been set up.
 
 ## Public configuration
 

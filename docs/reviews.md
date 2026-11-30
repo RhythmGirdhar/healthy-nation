@@ -17,7 +17,7 @@ Reviewed baseline SHA256: `51AA8DF2DB086A62C4AE7D80333B81CEE6CDA9D4B56EAE2DAEC2D
 
 Revised concept SHA256: `B684937067CBBB5A281DEC96D65EF374B65576B767B5AFA4DFBBC4595448CAE8`.
 
-After the review corrections, the owner requested a seamless logo/navbar background. The navbar now uses the displayed logo's sampled opaque white (`#F9FBFC`); its color is checked at desktop and mobile widths.
+After the review corrections, the owner requested a seamless logo/navbar background. The preserved concept uses the displayed logo's sampled opaque white (`#F9FBFC`), checked at desktop and mobile widths. The current app later changed its navigation and page background to white (`#fff`) at the owner's request.
 
 ## Principal-engineer findings
 

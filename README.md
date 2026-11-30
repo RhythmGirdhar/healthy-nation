@@ -4,7 +4,7 @@
 
 A food website for finding meals, exploring meal-plan options and preparing WhatsApp requests.
 
-**Status:** V1 runs locally with 55 priced dishes, 75 unique kitchen photos and reviewed WhatsApp requests. The Next.js + TypeScript app and editable JSON are in `web`. Dish photos remain labelled examples until exact matches are confirmed. Hosting, DNS, checkout and payments remain deferred.
+**Status:** V1 runs locally with 55 priced dishes, 75 unique kitchen photos and reviewed WhatsApp requests. The Next.js + TypeScript app and editable JSON are in `web`. Dish photos remain labelled examples until exact matches are confirmed. Azure hosting at `healthynation.co.in` is planned, not configured. Checkout and payments remain deferred.
 
 Run the app from `web` with `npm ci` and `npm run dev`, then open `http://localhost:3000`. See the [development guide](docs/development.md) for static-build and preview commands.
 
@@ -19,6 +19,7 @@ Start with the [documentation index](docs/README.md).
 - [Customer reviews and improvements](docs/customer-reviews.md)
 - [Questions for the founder](docs/founder-questions.md)
 - [Local development guide](docs/development.md)
+- [Azure hosting and domain plan](docs/deployment-plan.md)
 - [Editing founder, contact, and menu content](docs/content-editing.md)
 - [Agent and contributor guidance](docs/AGENTS.md)
 

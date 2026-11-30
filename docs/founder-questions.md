@@ -14,7 +14,7 @@ Please confirm these details so we can finish the website without guessing. Shor
 10. Are meal plans available now? Please provide names, prices, meal counts, duration, delivery schedule, choices, skip or pause rules and cancellation terms.
 11. Is there a weekly menu? How often do dishes change, and who will tell us when an item is unavailable?
 12. What short founder story, business name, food-business registration details and contact information are approved for public display?
-13. Which should be the main website domain: **thehealthynation.in** or **healthynation.co.in**? Hosting and DNS will remain unchanged for now.
+13. The owner selected **healthynation.co.in** for the planned Azure launch. Should **thehealthynation.in** redirect there later? No hosting or DNS changes have been made.
 
 V1 has no website checkout or online payment. Customers review their selection, send it on WhatsApp, and wait for team confirmation.
 

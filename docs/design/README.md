@@ -8,6 +8,8 @@ The [current design view](index.html) displays the real local Next.js applicatio
 
 The app includes the 55 priced PDF dishes, all 75 unique supplied food photos, labelled dish examples and manual WhatsApp requests. Exact photo matches, recipes, portions, delivery facts and real plan terms still need confirmation.
 
+The navigation bar, mobile menu and page background share the same white (`#fff`). The web logo has a transparent background; the original supplied image and logo colors are unchanged. Green and soft-colored content panels keep their existing colors.
+
 The [customer review record](../customer-reviews.md) lists the findings from two independent customer-role assessments and their dispositions.
 
 ## Local preview

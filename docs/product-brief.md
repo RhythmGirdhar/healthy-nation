@@ -172,7 +172,7 @@ The catalog is for publishable content. Customer messages, addresses, medical in
 
 ## Proposed technology stack
 
-Next.js and TypeScript are the approved stack. Editable content files and static delivery are the selected V1 approach; CMS and hosting-provider recommendations from the initial discussion remain deferred.
+Next.js and TypeScript are the approved stack. Editable content files and static delivery are the selected V1 approach. The owner requested Azure hosting at `healthynation.co.in`; the [deployment plan](deployment-plan.md) proposes Static Web Apps Standard, subject to billing and launch approval. The content editor remains deferred.
 
 | Layer | V1 recommendation | Purpose |
 | --- | --- | --- |
@@ -181,7 +181,7 @@ Next.js and TypeScript are the approved stack. Editable content files and static
 | Content management | Editable, validated JSON files | Keep V1 small; a developer updates the menu and the business owner approves publication. A browser-based editor can be added later. |
 | Image delivery | Local, optimized image assets | Preserve the original logo and prepare appropriately sized food images when supplied. |
 | Messaging | WhatsApp click-to-chat | Hand off customer-reviewed inquiry and order-request drafts to the business. |
-| Hosting | Deferred | Confirm the delivery mode, real domain ownership, provider, and costs after the application design is agreed. No provider has been selected. |
+| Hosting | Planned, not deployed | Azure requested for `healthynation.co.in`; Static Web Apps Standard proposed. Confirm subscription terms, domain control, cost and launch approval before execution. |
 
 V1 does not need a separate Express service, microservices, a dedicated search engine, or customer authentication.
 
