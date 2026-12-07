@@ -13,6 +13,7 @@ export function CateringInquiry({ catalog }: { catalog: PublicCatalog }) {
   const [decision, setDecision] = useState<HandoffDecision | null>(null);
   const [error, setError] = useState("");
   const errorRef = useRef<HTMLParagraphElement>(null);
+  const headcountInvalid = headcount !== "" && !/^[1-9]\d{0,5}$/.test(headcount);
 
   useEffect(() => {
     if (error) errorRef.current?.focus();
@@ -22,6 +23,10 @@ export function CateringInquiry({ catalog }: { catalog: PublicCatalog }) {
     event.preventDefault();
     setDecision(null);
     setError("");
+    if (headcountInvalid) {
+      setError("Enter a whole number from 1 to 999999 for the number of people, or leave it blank.");
+      return;
+    }
     try {
       const prepared = getHandoffDecision({
         ...EMPTY_DRAFT,
@@ -53,12 +58,12 @@ export function CateringInquiry({ catalog }: { catalog: PublicCatalog }) {
         </div>
         <div className={styles.field}>
           <label htmlFor="catering-headcount">Approximate number of people (optional)</label>
-          <input id="catering-headcount" name="headcount" type="number" inputMode="numeric" min="1" step="1" autoComplete="off" value={headcount} onChange={event => {
+          <input id="catering-headcount" name="headcount" type="text" inputMode="numeric" maxLength={6} autoComplete="off" value={headcount} aria-invalid={headcountInvalid} aria-describedby="catering-headcount-help" onChange={event => {
             setHeadcount(event.target.value);
             setDecision(null);
             setError("");
           }} />
-          <small>The team will confirm whether they can accommodate your group.</small>
+          <small id="catering-headcount-help">Use a whole number. The team will confirm whether they can accommodate your group.</small>
         </div>
         <p className={styles.privacy}>No address, medical information, or payment details are collected here.</p>
         <p ref={errorRef} tabIndex={-1} className={styles.error} role="alert" hidden={!error}>{error}</p>

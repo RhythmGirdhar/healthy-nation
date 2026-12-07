@@ -105,4 +105,53 @@ The product reviewer inspected a desktop Home screenshot, but further image-view
 
 ## Current decisions
 
-The owner approved V1 implementation and the later customer-flow changes. Food details, exact photo matches, service rules, plan terms and the primary domain remain [founder questions](founder-questions.md). Hosting, DNS and commerce remain deferred. Keep historical design evidence, current implementation and business readiness distinct.
+The owner approved V1 implementation and the later customer-flow changes. Food details, exact photo matches, service rules and plan terms remain [founder questions](founder-questions.md). The planned primary domain is `healthynation.co.in`; hosting, DNS and commerce have not been set up. Keep historical design evidence, current implementation and business readiness distinct.
+
+## Website polish review, 2026-12-06
+
+The owner requested two independent reviewers: Claude Opus 5.5 as principal engineer and Gemini Neon as senior application engineer. Scope: About copy, customer friction and the existing V1 architecture. The source baseline was `9c29493bda6953e8a9c76b8308474d94a3dc4a28`, with the in-progress About draft also available. The reviewers did not read each other's findings, edit files, run the full suite or contact customers.
+
+The owner rejected the first copy draft during review. It used generic question-led marketing text and values cards. The revised direction is a short founder story based on supplied facts. No founder portrait is wanted. Final copy approval remains with the owner, not the models.
+
+### Principal engineer findings
+
+Claude Opus 5.5 found the static V1 architecture appropriate. The build-time catalog checks, one shared handoff rule, fresh catalog check and sample-offer blocking should stay. A server, database, CMS or payment service is not justified by this request.
+
+| ID | Priority | Finding | Decision |
+| --- | --- | --- | --- |
+| POL-01 | High | A new voice-call link assumed the WhatsApp number was approved for calls. | Removed the link and its test expectation. |
+| POL-02 | High | Home claimed protein/fibre balance without supplied food data. | Replaced it with actual menu categories. |
+| POL-03 | Medium | Search suggested a word absent from the current menu. | Updated the hint to useful real-menu terms. |
+| POL-04 | Medium | Single-choice selectors and repeated Standard message lines added work without a choice. | Hide a lone Standard control and message line. Keep meaningful options and stale-option correction. |
+| POL-05 | Medium | Numeric catering input could expose a parser error for scientific notation. | Use text with a numeric keyboard hint and explicit customer-facing validation. Retain the entered text on error. |
+| POL-06 | Medium | Card accessible labels hid useful price/diet text. | Use the visible card contents as the link name. |
+| POL-07 | Low | Home and request copy contained stock filler and em dashes. | Simplified the touched copy. |
+| POL-08 | Low | Restored quantities may exceed the UI's 99-step limit. | Not changed: domain tests deliberately accept any positive safe integer. This is not a confirmed business quantity cap. A future limit needs a clear rule and draft recovery behavior. |
+| POL-09 | Low | Every route receives the small public catalog. | Retain for V1. Review only if catalog size becomes a measured problem. Do not add a fetch layer now. |
+| POL-10 | Medium | Founder/photo documentation was stale. | Updated supplied facts, removed portrait requests and recorded the chosen domain. |
+
+### Senior application engineer findings
+
+Gemini Neon independently found the static approach suitable for V1. It also rejected stock About wording. Both copy reviews support plain facts rather than invented stories or slogans. The final draft uses that direction; it is not founder-approved copy.
+
+| ID | Priority | Finding | Decision |
+| --- | --- | --- | --- |
+| POL-11 | High | A menu-change review action was behind the open message dialog. Acknowledged warnings stayed visible. | Put the changes and review action inside the dialog. Clear acknowledged warnings while preserving inactive plan review. Explain when a fresh check is needed. |
+| POL-12 | High | Blocked real requests were labelled local previews, and the WhatsApp privacy description was outside the active dialog. | Distinguish sample previews, menu changes and other blocks. Keep the link description inside the dialog. |
+| POL-13 | Medium | Request-page catering could turn `1e3` into `13` or show a parser error. | Reject invalid input without removing characters. Explain that the change was not saved and keep the last valid value. The separate catering form retains invalid text for correction. |
+| POL-14 | Medium | The menu started with four sides. Quick additions could not be reduced on Menu. | Move sides after the other categories without changing source prices or within-category order. Add one-step removal for single-option dishes, with focus recovery after the last removal. |
+| POL-15 | Medium | Request rows lacked line subtotals and used position-based keys. | Show a subtotal for quantities above one. Identify rows by dish and option. |
+| POL-16 | Medium | Gallery image sizes described a full-width image, not the actual grid. | Supply grid-specific image sizes for Kitchen and Home. Use full-width sizes for featured cards, while keeping compact menu sizing. |
+| POL-17 | Medium | Mobile navigation omitted Kitchen, FAQ and Catering. | Add these links and mark the active page, including Home and Request. |
+| POL-18 | Medium | The Home photo repeated one of the featured dish examples. | Use a supplied bowl photo not shown in the featured cards. |
+| POL-19 | Low | Category controls repeat, portion notices repeat and query updates occur on each keystroke. | Retain in this pass. The compact category strip and labelled select both work. Avoid a larger search-state change without evidence of a current failure. Portion facts must not be hidden or invented. |
+| POL-20 | Low | Catalog data is repeated on some routes; unused styles and illustrations remain. | Do not add a fetch layer, remove the styling framework or change the shared catering design in this pass. These need a separate measured change, not a launch claim. |
+| POL-21 | Low | The review's earlier Home copy had low-contrast text inside the peach illustration. | That text had already been removed in the first review fixes. The current illustration contains no text. Keep this stale finding distinct from an outstanding defect. |
+
+### Verification and limits
+
+Application checks are recorded after the final fixes, not inferred from reviewer approval. Local lint, type checks, 303 unit cases and the static build passed. All 40 desktop/mobile browser cases passed across the full run and a targeted rerun after correcting a test locator. These cover the founder story, single-option controls, customer-facing catering errors, quick removal, line subtotals, in-dialog review, inactive review flags and mobile navigation. No WhatsApp message was sent.
+
+The local dependency scan could not complete: the configured npm proxy returned HTTP 400, and the public npm endpoint failed its TLS connection. No local registry or certificate settings were changed. The lockfile's 496 public package locations now use the public npm registry so personal GitHub checks do not depend on the company mirror. Package versions, integrity hashes and all other lockfile fields are unchanged. GitHub checks include a fresh install and a high-severity production-dependency scan. Remote results must be checked, not assumed from local success.
+
+The [customer improvement list](customer-reviews.md#website-polish-2026-12-06) separates code changes from the food, delivery and operating facts still needed for a business launch. Azure resources, DNS and public launch remain unperformed.

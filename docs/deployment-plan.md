@@ -2,7 +2,7 @@
 
 [Documentation index](README.md) | [Architecture](architecture.md) | [Deployment status](../.azure/deployment-plan.md)
 
-Prepared on 2026-11-30. This is a proposal, not permission to create resources, change DNS or publish the business website.
+Prepared on 2026-11-30. Publishing design updated on 2026-12-06. This is a proposal, not permission to create resources, change DNS or publish the business website.
 
 ## Recommendation
 
@@ -18,13 +18,13 @@ flowchart LR
     D --> E["Customer sends a WhatsApp request"]
 ```
 
-### The $150 credit needs a terms check
+### Personal learning subscription
 
-The source of the credit is not confirmed. If it is the **Visual Studio monthly Azure benefit**, Microsoft limits it to individual development and testing. It must not fund this live business website. Its spending limit can also stop services when the credit runs out. See the [official credit terms](https://azure.microsoft.com/en-us/pricing/member-offers/credit-for-visual-studio-subscribers/).
+The owner confirmed that the $150 monthly credit belongs to a **personal Azure account**, and that this project is being used to learn web development. The next Azure step is a learning/test deployment in that personal subscription. Do not use the work account or its resources.
 
-Use that benefit for development or test resources only. For the live site, select a subscription whose terms allow business production use, such as a separate pay-as-you-go subscription. If the credit comes from a different offer, check that offer before counting it toward the bill. Do not change subscription type, remove a spending limit or use an employer subscription without explicit approval.
+The personal Azure sign-in is not connected in this CLI yet. Once it is connected, record the selected subscription and supported location before creating resources. The credit offer itself has not been identified. Check its terms once before converting the learning site into a live business service; a personal sign-in alone does not identify the offer. For example, the [Visual Studio monthly benefit](https://azure.microsoft.com/en-us/pricing/member-offers/credit-for-visual-studio-subscribers/) is for development and testing.
 
-The site should be inexpensive without credits. There is no reason to spend the full allowance.
+Keep the learning setup small. There is no need to spend the full allowance. The public business site can use the same release design after its content, domain and subscription are ready.
 
 ## Scope and current evidence
 
@@ -39,7 +39,48 @@ The current application already has:
 
 The existing local export contains **571 files and 18,800,037 bytes**, about 17.9 MiB. This is below the published Standard single-environment limit of 500 MB and 15,000 files. This measurement is not a new build result or proof that an Azure subscription has capacity.
 
-There are no Azure infrastructure definitions or deployment workflows. Make release packages only from committed, approved source revisions, including the white-background and web-logo changes.
+The source work adds `.github/workflows/checks.yml` for lint, types, unit tests, static build and browser tests. It retains a checked export but has no Azure credential or deployment step. There are no Azure infrastructure definitions or upload workflows. Make release packages only from committed, approved source revisions.
+
+## Publishing design for approval
+
+Keep one repository and one static website. A normal content change should not require an Azure sign-in or a manual upload.
+
+```mermaid
+flowchart LR
+    A["Edit content in the agent app"] --> B["Push a reviewed change"]
+    B --> C["GitHub checks and static build"]
+    C --> D["Browser checks"]
+    D --> E["Upload the checked files to Azure"]
+    E --> F["Check the live release"]
+```
+
+Each box has one outgoing arrow so the release order is clear. A failed check stops publication. The last working site stays available.
+
+| Decision | Proposed behavior |
+| --- | --- |
+| Build checks | Run on pushes and pull requests. Install from the lockfile, check types and lint, run unit tests, export the site, then run browser tests. |
+| Release branch | Choose one branch explicitly. GitHub currently reports `rgirdhar-microsoft-readme-refresh` as the default. Do not silently rename it or assume `main`. |
+| Automatic publication | After launch approval, a successful push to the selected branch uploads the checked export. Changes on other branches do not deploy. |
+| Initial safety lock | Leave `AZURE_DEPLOY_ENABLED` unset until Azure, content and domain checks pass. An ordinary source push must not create resources or publish a site before that approval. |
+| Release credentials | Store the app-specific deployment token in the GitHub `production` environment. Give the check job no Azure credential. Do not send a PR-comment token to the Azure action. |
+| Release files | Keep the checked export and its source commit as a GitHub build artifact. Upload those files without a second build. |
+| Failed or overlapping runs | Stop on a failed check. Serialize uploads and reject an older revision if a newer commit is already on the release branch. |
+| Search visibility | Local and review builds stay out of search. Enable canonical metadata, sitemap and indexing only for the approved public release. Search blocking does not make a preview private. |
+| Recovery | Redeploy a checked, business-approved revision. Do not restore an old menu if its prices or availability are wrong. |
+
+### Changes from the founder's agent app
+
+The first version does not need an admin website. Give the founder's own GitHub account repository access. Do not share your account, Azure password or deployment token.
+
+1. The founder opens this repository in their agent app and asks for a specific menu or wording change.
+2. The agent edits the same validated content files and shows the change for review.
+3. It pushes to a working branch. GitHub checks the change without access to the Azure credential.
+4. The owner reviews the proposed change and merges it into the release branch.
+5. The same release checks run, then Azure receives the checked site automatically.
+
+After the process is reliable, the owner can decide whether trusted routine edits may go straight to the release branch. Keep branch protection and required checks where supported. Publishing speed depends on successful checks, not on an agent's claim that the edit is complete.
+
+The founder can make this change on another computer. Nothing needs to be copied into this local worktree, and this computer does not need to stay on. A future form-based editor can use the same release path; it is not required for this launch.
 
 ## Expected cost
 
@@ -86,7 +127,7 @@ After approval to prepare files:
 3. Use a GitHub Actions workflow to install locked dependencies, run existing lint/type/unit checks, build and run browser checks. Use the supported Node.js version declared by the project.
 4. Record the source commit, content revision, configuration and checksum of each release package. Upload only the checked contents of `web/out`, not the repository, original uploads, local settings or documentation.
 5. Upload prebuilt files without a second hidden build. In the upload step, the app location is the output folder, the output location is empty, the app build is skipped and there is no API location. Mark the app as a static export so Azure does not select hybrid Next.js hosting.
-6. Start with owner-run releases. Apply GitHub environment approval rules if the repository's plan supports them. Keep deployment credentials out of untrusted pull-request runs.
+6. Prepare automatic publication from the explicitly selected release branch, but keep the enable switch off until launch approval. Use the `production` GitHub environment, required branch checks and approval rules where supported. Keep deployment credentials out of pull-request runs.
 
 Use the Static Web Apps deployment credential in a protected GitHub secret, not source code or a general Azure administrator credential. Limit workflow permissions, pin third-party actions to reviewed revisions and rotate the credential if exposed. Do not give the deployment action a PR-comment token or add automatic PR replies.
 
@@ -136,7 +177,7 @@ After final content approval and successful domain checks:
 - Keep the last working package for rollback. A successful old release is not safe if its menu prices or availability are now wrong. In that case, publish an approved informational version with offer-specific sending disabled instead.
 - For a DNS failure, use the saved records to plan restoration. DNS restoration also takes time. Do not delete the app or alter mail records as a rollback step.
 
-For ordinary menu changes, keep the same path: edit JSON or approved photos, run checks, review, then release. The self-service owner screen remains a separate future feature.
+For ordinary menu changes, keep the same path: edit JSON or approved photos, review, push, then let the checks and upload run. The founder can use their agent app with their own GitHub access. The self-service owner screen remains a separate future feature.
 
 ## Resource and capacity checks
 
@@ -150,7 +191,9 @@ Do not add a database, storage account, Functions app, App Service plan, contain
 
 Allow **about one working day of engineering time** for configuration, release automation and Azure checks once access and content are ready. This is an estimate, not completed work. DNS and certificate delays can extend the elapsed time; allow up to 72 hours for DNS propagation. Founder decisions and account eligibility have no confirmed completion date.
 
-The next implementation approval should cover file preparation and the proposed cost. Resource creation, DNS changes and the public release still require explicit approval. This plan has made none of those changes.
+The next approval should cover the publishing design and local file preparation. The owner selected their personal Azure account for learning/testing. Resource creation needs that account connected, an exact subscription and a supported location. DNS changes and business launch remain separate from this learning step. This plan has made none of those changes.
+
+The design question was shown on 2026-12-06 while the owner was unavailable. The owner later clarified the personal learning-account scope. The design choice, exact subscription and location are still open. Source checks run independently; no Azure upload or resource creation is enabled.
 
 ## Sources
 

@@ -131,11 +131,12 @@ export function buildInquiryMessage(input: InquiryDraft, snapshot: PublicCatalog
   const sample = (draft.purpose === "meals" || draft.purpose === "plan") &&
     (snapshot.isPreview || meals.some(({ meal }) => meal.isSample) || plan?.isSample);
   const lines = ["Hello Healthy Nation,", "", `Purpose: ${purposeLabels[draft.purpose]}`];
-  if (sample) lines.push("Sample / preview catalog request — these are illustrative concepts, not live offers.");
+  if (sample) lines.push("Sample / preview catalog request. These are illustrative concepts, not live offers.");
   lines.push("This is an inquiry, not a paid or accepted order.");
   meals.forEach(({ meal, quantity, option }, index) => {
-    lines.push("", `Meal ${index + 1}`, `ID: ${meal.id}`, `Name: ${meal.name}`,
-      `Option: ${option}`, `Quantity: ${quantity}`, `Unit price: ${formatPrice(meal.price)}`);
+    lines.push("", `Meal ${index + 1}`, `ID: ${meal.id}`, `Name: ${meal.name}`);
+    if (meal.options.length > 1 || option !== "Standard") lines.push(`Option: ${option}`);
+    lines.push(`Quantity: ${quantity}`, `Unit price: ${formatPrice(meal.price)}`);
   });
   if (plan) {
     lines.push("", "Selected plan", `ID: ${plan.id}`, `Name: ${plan.name}`,

@@ -8,6 +8,7 @@ import { useRequest } from "./request-provider";
 import { WhatsAppLink } from "./whatsapp-link";
 
 const links = [{ href: "/menu/", label: "The menu" }, { href: "/plans/", label: "Meal plans" }, { href: "/about/", label: "About us" }];
+const supportingLinks = [{ href: "/kitchen/", label: "Kitchen photos" }, { href: "/faq/", label: "FAQs" }, { href: "/catering/", label: "Catering" }];
 
 function activeCount(draft: ReturnType<typeof useRequest>["draft"]) {
   return draft.purpose === "meals" ? draft.items.reduce((sum, item) => sum + item.quantity, 0) : draft.purpose === "plan" && draft.planId ? 1 : 0;
@@ -68,9 +69,9 @@ export function SiteHeader({ isPreview }: { isPreview: boolean }) {
           <details ref={disclosure} className="mobile-navigation">
             <summary>Explore <span aria-hidden="true">☰</span></summary>
             <nav className="mobile-menu" aria-label="Mobile navigation" onClick={(event) => { if (event.target instanceof Element && event.target.closest("a")) closeMenu(); }}>
-              <Link href="/">Home</Link>
-              {links.map((link) => <Link key={link.href} href={link.href} aria-current={pathname.startsWith(link.href.slice(0, -1)) ? "page" : undefined}>{link.label}</Link>)}
-              <Link href="/request/">Your request ({total})</Link>
+              <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>Home</Link>
+              {[...links, ...supportingLinks].map((link) => <Link key={link.href} href={link.href} aria-current={pathname.startsWith(link.href.slice(0, -1)) ? "page" : undefined}>{link.label}</Link>)}
+              <Link href="/request/" aria-current={pathname.startsWith("/request") ? "page" : undefined}>Your request ({total})</Link>
               <WhatsAppLink className="text-link">Ask the team on WhatsApp</WhatsAppLink>
               <small>Opening a message is not a confirmed order.</small>
             </nav>

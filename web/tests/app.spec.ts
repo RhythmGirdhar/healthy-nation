@@ -23,19 +23,22 @@ const test = base.extend<{ observePage: void }>({
   }, { auto: true }],
 });
 
-test("About page shows the confirmed founder without an empty portrait block", async ({ page }) => {
+test("About page tells the founder story without a portrait and has working contact links", async ({ page }) => {
   await page.goto("/about/");
   await expect(page.getByRole("heading", { name: "Shivansh Girdhar", exact: true })).toBeVisible();
   await expect(page.getByText("Degree in Culinary Sciences", { exact: true })).toBeVisible();
-  await expect(page.getByRole("img", { name: /Portrait placeholder/ })).toHaveCount(0);
-  await expect(page.getByRole("main")).toContainText("+91 81049 60748");
-  const founderLink = page.getByRole("link", { name: "Message Shivansh" });
-  const url = new URL((await founderLink.getAttribute("href"))!);
+  const main = page.getByRole("main");
+  await expect(main.getByRole("img")).toHaveCount(0);
+  await expect(main).toContainText("Punjab to Bangalore, and then Mumbai");
+  await expect(main).toContainText(/trained at Marriott/);
+  await expect(main.locator('a[href^="tel:"]')).toHaveCount(0);
+  const contactLink = main.getByRole("link", { name: "Chat with the team", exact: true });
+  const url = new URL((await contactLink.getAttribute("href"))!);
   expect(url.origin).toBe("https://wa.me");
   expect(url.pathname).toBe(`/${businessContent.contact.phoneNumber}`);
-  expect(url.searchParams.get("text")).toContain("Hi Shivansh!");
-  await expect(founderLink).toHaveAttribute("target", "_blank");
-  await expect(founderLink).toHaveAttribute("rel", /noopener/);
+  expect(url.searchParams.get("text")).toContain("Healthy Nation");
+  await expect(contactLink).toHaveAttribute("target", "_blank");
+  await expect(contactLink).toHaveAttribute("rel", /noopener/);
 });
 
 test("public contact links use the supplied number without turning samples into orders", async ({ page }) => {
@@ -78,6 +81,19 @@ test("a past catering date is rejected without producing a send link", async ({ 
   await expect(page.getByRole("link", { name: /Open WhatsApp to send/ })).toHaveCount(0);
 });
 
+test("catering explains an invalid headcount without changing it into a different number", async ({ page }) => {
+  await page.goto("/catering/");
+  const headcount = page.getByLabel("Approximate number of people (optional)");
+  await headcount.fill("1e3");
+  await page.getByRole("button", { name: "Prepare a catering inquiry", exact: true }).click();
+  await expect(page.getByRole("form", { name: "Prepare a catering inquiry" }).getByRole("alert")).toContainText("Enter a whole number");
+  await expect(headcount).toHaveValue("1e3");
+  await expect(page.getByRole("region", { name: "Your catering message" })).toHaveCount(0);
+  await headcount.fill("13");
+  await page.getByRole("button", { name: "Prepare a catering inquiry", exact: true }).click();
+  await expect(page.getByRole("region", { name: "Your catering message" })).toContainText("Requested headcount: 13");
+});
+
 test("the exported catalog is public, versioned, and read-only", async ({ request }) => {
   const response = await request.get("/catalog.json");
   expect(response.status()).toBe(200);
@@ -104,10 +120,13 @@ test("a real meal request opens a correctly addressed WhatsApp draft with quanti
   await page.getByRole("button", { name: /Add to request/ }).click();
   await expect(page).toHaveURL(/\/request\/$/);
   await page.getByRole("button", { name: `Increase quantity of ${meal.name}`, exact: true }).click();
+  await expect(page.getByText(`Line subtotal: ${formatPrice(meal.price! * 2)}`, { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Preview message" }).click();
   const dialog = page.getByRole("dialog", { name: "Review your message" });
   const handoff = dialog.getByRole("link", { name: "Open WhatsApp" });
   await expect(handoff).toBeVisible();
+  await expect(handoff).toHaveAttribute("aria-describedby", "message-preview-privacy");
+  await expect(dialog.locator("#message-preview-privacy")).toContainText("before you press Send");
   const url = new URL((await handoff.getAttribute("href"))!);
   const message = url.searchParams.get("text");
   expect(url.origin).toBe("https://wa.me");
@@ -115,6 +134,7 @@ test("a real meal request opens a correctly addressed WhatsApp draft with quanti
   expect(message).toBe(await dialog.getByLabel("Your message draft").textContent());
   expect(message).toContain(`Name: ${meal.name}`);
   expect(message).toContain("Quantity: 2");
+  expect(message).not.toContain("Option: Standard");
   expect(message).toContain(`Unit price: ${formatPrice(meal.price)}`);
   expect(message).not.toContain("Sample / preview");
   await page.getByRole("button", { name: "Close message preview", exact: true }).click();
@@ -134,6 +154,7 @@ test("menu categories come from JSON and unprovided food facts are explicit", as
   const meal = catalog.meals.find((entry) => !entry.image && !entry.ingredients.length && !entry.allergens.length);
   if (!meal) throw new Error("Expected an imported dish with unprovided photo and ingredients.");
   await page.goto(`/menu/${meal.slug}/`);
+  await expect(page.getByRole("combobox", { name: /meal option/i })).toHaveCount(0);
   await expect(page.getByRole("img", { name: `${meal.name}: photo not provided` })).toBeVisible();
   await expect(page.getByRole("main")).toContainText("The supplied menu does not list ingredients");
   await expect(page.getByRole("main")).toContainText("does not mean the dish is allergen-free");
@@ -173,8 +194,15 @@ test("multiple quick selections retain the menu filters and selected quantities"
     await expect(page.getByRole("form", { name: `Select ${meal.name}`, exact: true })).toContainText("1 in your request");
     await expect(page).toHaveURL(/\/menu\/\?category=/);
   }
-  await page.getByRole("form", { name: `Select ${meals[0].name}`, exact: true }).getByRole("button").click();
+  await page.getByRole("button", { name: `Add ${meals[0].name} to request`, exact: true }).click();
   await expect(page.getByRole("form", { name: `Select ${meals[0].name}`, exact: true })).toContainText("2 in your request");
+  const remove = page.getByRole("button", { name: `Remove one ${meals[0].name} from request`, exact: true });
+  await remove.click();
+  await expect(page.getByRole("form", { name: `Select ${meals[0].name}`, exact: true })).toContainText("1 in your request");
+  await remove.click();
+  await expect(remove).toHaveCount(0);
+  await expect(page.getByRole("button", { name: `Add ${meals[0].name} to request`, exact: true })).toBeFocused();
+  await page.getByRole("button", { name: `Add ${meals[0].name} to request`, exact: true }).click();
   await page.locator(`a[href^="/menu/${meals[1].slug}/"]`).first().click();
   await page.getByRole("button", { name: "Add & keep browsing", exact: true }).click();
   await expect(page).toHaveURL(/\/menu\/\?category=/);
@@ -189,6 +217,7 @@ test("meal and catering dates stay separate and the mobile shortcut focuses prev
   const meal = catalog.meals.find((entry) => entry.available)!;
   await page.goto(`/menu/${meal.slug}/`);
   await page.getByRole("button", { name: /Add to request & review/ }).click();
+  await expect(page.getByRole("combobox", { name: /^Option for/ })).toHaveCount(0);
   const year = new Date().getFullYear() + 1;
   await page.getByLabel("Preferred meal date (optional)").fill(`${year}-03-11`);
   await page.locator("#request-purpose").selectOption("catering");
@@ -233,6 +262,26 @@ test("an inactive plan change does not block meals but still needs review when s
   expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("healthy-nation:request:v2")!).pendingReview)).toContain("plan");
 });
 
+test("a removed option can still be corrected when the updated dish has only one choice", async ({ page, request }) => {
+  const catalog = parsePublicCatalog(await (await request.get("/catalog.json")).json());
+  const meal = catalog.meals.find((entry) => entry.available)!;
+  await page.addInitScript((draft) => sessionStorage.setItem("healthy-nation:request:v2", JSON.stringify(draft)),
+    { ...EMPTY_DRAFT, catalogRevision: catalog.publication.revision, items: [{ mealId: meal.id, quantity: 1, option: meal.options[0] }] });
+  const updated = structuredClone(catalog);
+  updated.publication.revision = "b".repeat(64);
+  updated.meals.find((entry) => entry.id === meal.id)!.options = ["New serving"];
+  await page.route("**/catalog.json", (route) => route.fulfill({ json: updated }));
+  await page.goto("/request/");
+  await page.getByRole("button", { name: "Preview message", exact: true }).click();
+  await expect(page.getByRole("dialog").getByRole("link", { name: "Open WhatsApp", exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Close message preview" }).click();
+  const options = page.getByRole("combobox", { name: `Option for ${meal.name}`, exact: true });
+  await expect(options).toBeVisible();
+  await options.selectOption("New serving");
+  await expect(options).toHaveCount(0);
+  await expect(page.getByText("Meal option: New serving", { exact: true })).toBeVisible();
+});
+
 test("acknowledging meal changes does not clear an inactive plan review", async ({ page, request }) => {
   const catalog = parsePublicCatalog(await (await request.get("/catalog.json")).json());
   const meal = catalog.meals.find((entry) => entry.available)!;
@@ -241,12 +290,46 @@ test("acknowledging meal changes does not clear an inactive plan review", async 
   await page.goto("/request/");
   await page.getByRole("button", { name: "Preview message", exact: true }).click();
   await expect(page.getByRole("dialog").getByRole("button", { name: "Check menu again", exact: true })).toBeEnabled();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("region", { name: "Review menu changes" })).toContainText("Menu changes");
+  await dialog.getByRole("button", { name: "I reviewed the menu changes" }).click();
+  await expect(dialog.getByRole("region", { name: "Review menu changes" })).toHaveCount(0);
+  await expect(dialog.getByRole("link", { name: "Open WhatsApp", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Close message preview" }).click();
-  await page.getByRole("button", { name: "I reviewed the menu changes" }).click();
   await expect(page.getByRole("button", { name: "I reviewed the menu changes" })).toHaveCount(0);
+  await expect(page.locator(".catalog-issues")).toHaveCount(0);
   await page.locator("#request-purpose").selectOption("plan");
   await expect(page.getByRole("button", { name: "I reviewed the menu changes" })).toBeVisible();
   expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("healthy-nation:request:v2")!).pendingReview)).toEqual(["plan"]);
+});
+
+test("request catering rejects invalid numbers without silently removing characters", async ({ page }) => {
+  await page.goto("/request/");
+  await page.locator("#request-purpose").selectOption("catering");
+  const headcount = page.getByLabel("Approximate headcount (optional)");
+  await headcount.fill("1e3");
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("That number of people was not saved");
+  await expect(headcount).toHaveValue("");
+  await headcount.fill("20");
+  await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
+  await page.getByRole("button", { name: "Preview message", exact: true }).click();
+  await expect(page.getByRole("dialog").getByLabel("Your message draft")).toContainText("Requested headcount: 20");
+});
+
+test("mobile navigation includes supporting pages and marks the current page", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 720 });
+  await page.goto("/");
+  await page.locator(".mobile-navigation summary").click();
+  const navigation = page.getByRole("navigation", { name: "Mobile navigation", exact: true });
+  await expect(navigation.getByRole("link", { name: "Home", exact: true })).toHaveAttribute("aria-current", "page");
+  await expect(navigation.getByRole("link", { name: "FAQs", exact: true })).toBeVisible();
+  await expect(navigation.getByRole("link", { name: "Catering", exact: true })).toBeVisible();
+  await navigation.getByRole("link", { name: "Kitchen photos", exact: true }).click();
+  await expect(page).toHaveURL(/\/kitchen\/$/);
+  await page.locator(".mobile-navigation summary").click();
+  await expect(navigation.getByRole("link", { name: "Kitchen photos", exact: true })).toHaveAttribute("aria-current", "page");
+  await page.keyboard.press("Escape");
+  await expect(navigation).not.toBeVisible();
 });
 
 test("a failed menu check can be retried inside the readable single-scroll preview", async ({ page, request }) => {
@@ -280,7 +363,7 @@ test("keyboard focus clears the fixed bars at narrow widths", async ({ page, req
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 720 });
     await page.goto(`/menu/${meal.slug}/`);
-    await page.getByRole("combobox").focus();
+    await page.getByRole("link", { name: /Back to the menu/ }).focus();
     await page.keyboard.press("Tab");
     const add = page.getByRole("button", { name: /Add to request & review/ });
     await expect(add).toBeFocused();

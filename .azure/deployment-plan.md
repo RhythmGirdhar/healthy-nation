@@ -2,7 +2,7 @@
 
 > **Status:** Planning
 
-Generated: 2026-11-30.
+Generated: 2026-11-30. Publishing proposal updated: 2026-12-06.
 
 This is the workflow's approval and validation record. The complete proposal, cost basis, release stages, DNS procedure and rollback requirements are in [docs/deployment-plan.md](../docs/deployment-plan.md). Substantive project guidance remains in `docs`.
 
@@ -12,17 +12,17 @@ Prepare the existing Healthy Nation static storefront for a future release at `h
 
 **Path:** Modernize existing application for Azure hosting. No application rewrite.
 
-**Permission:** Planning only. No Azure resource, account, GitHub workflow, DNS or public-release changes are authorized by this record.
+**Permission:** Publishing design is awaiting approval. The owner requested source polish, checks and a personal-account source push. A check-only GitHub workflow is included in that source work. It has no deployment step. This is not permission to create Azure resources, use the currently selected work subscription, change DNS or launch publicly.
 
 ## 2. Requirements
 
 | Attribute | Value |
 | --- | --- |
-| Classification | Customer-facing business production after launch approval. |
+| Classification | Personal learning/test deployment first. A public business launch is a later step. |
 | Scale | Initial small food storefront; no measured traffic forecast. |
 | Budget | Cost-optimized; proposed $10-15 monthly hosting/DNS allowance before tax and listed exclusions; $20 alert budget. |
-| Subscription | Not selected or inspected. Confirm the exact subscription and production-use terms with the user before execution. |
-| Credit | User reports $150/month. Offer not verified. Visual Studio credits cannot fund production. |
+| Subscription | Personal Azure account selected by the owner; not connected in the CLI yet. Exact subscription and location still needed. Do not use work resources. |
+| Credit | Owner confirms $150/month in their personal account. Exact offer not identified. Development/testing is the current use; check terms before business launch. |
 | Location | East Asia proposed for evaluation; user confirmation, service availability and subscription checks still required. Static content is globally delivered. |
 | Domain | User requested `healthynation.co.in`; DNS control and provider remain unverified. |
 
@@ -38,7 +38,7 @@ Prepare the existing Healthy Nation static storefront for a future release at `h
 
 **Selected:** Bicep for a small resource definition, with GitHub Actions for checked static-file uploads.
 
-**Rationale:** One static hosting resource does not need an additional deployment framework, container image or separate infrastructure state service. No infrastructure or workflow files have been generated.
+**Rationale:** One static hosting resource does not need an additional deployment framework, container image or separate infrastructure state service. The check-only workflow does not contact Azure. Infrastructure and upload files are not generated. The updated proposal later uploads a checked export automatically from one approved branch. `AZURE_DEPLOY_ENABLED` stays unset until launch approval.
 
 ## 5. Architecture
 
@@ -91,7 +91,12 @@ No Azure deployment validation has run. The state must not be changed to `Valida
 | `infra/main.bicep` | Small Static Web App resource definition | Not generated |
 | Environment parameter file | Non-secret, confirmed Azure settings | Not generated |
 | `web/public/staticwebapp.config.json` | Routing, response and cache policy | Not generated |
-| GitHub Actions workflow | Checks, release packages and owner-run uploads | Not generated |
+| `.github/workflows/checks.yml` | Source checks and retained static build; no upload to Azure | Implemented as source work; remote run still to be checked |
+| Azure upload workflow | Disabled-by-default automatic upload from an approved branch | Not generated; design approval required |
 | Metadata, sitemap and search settings | Use the confirmed public origin and control preview indexing | Not implemented |
 
-Current next step: review the proposal. This record grants no deployment permission.
+## 10. Decision needed
+
+The design and file-preparation question was shown on 2026-12-06 while the user was unavailable. The owner later confirmed a personal account and a learning/testing purpose. The publishing design, exact subscription and location still need confirmation. Do not treat absence as approval.
+
+Continue source-only polish and checks. Before Azure file preparation, confirm the updated design. Before resource work, connect the selected personal account and confirm its subscription and a supported location. This record grants no deployment permission.

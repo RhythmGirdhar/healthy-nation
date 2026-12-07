@@ -6,7 +6,7 @@
 
 The Next.js + TypeScript storefront runs locally as a static export with validated editable JSON and browser-side request drafts. The current design view displays this same app; the original sample concept is kept for historical review.
 
-The founder and public WhatsApp number are confirmed. The supplied PDF provides 55 dishes and INR prices. Real meal requests are enabled; example plans remain blocked. All 75 unique supplied food photos appear in the kitchen gallery. Dish examples are labelled pending exact matches. Ingredients, allergens, portions, service coverage and a founder portrait still need confirmation.
+The founder story and public WhatsApp number are confirmed. The owner wants no founder portrait. The supplied PDF provides 55 dishes and INR prices. Real meal requests are enabled; example plans remain blocked. All 75 unique supplied food photos appear in the kitchen gallery. Dish examples are labelled pending exact matches. Ingredients, allergens, portions and service coverage still need confirmation.
 
 The [customer review record](customer-reviews.md) lists the implemented changes and remaining decisions.
 
@@ -38,6 +38,8 @@ healthy-nation
 - Python 3 is optional and is only used by the simple documentation-preview command below.
 
 Dependency versions are recorded in `web/package.json` and `web/package-lock.json`. Use the lockfile rather than updating packages simply to start the project.
+
+Locked package locations use the public npm registry. This keeps personal GitHub checks independent of a company package mirror without changing package versions or local npm settings.
 
 ## Run the application locally
 
@@ -105,6 +107,12 @@ Run these from `web`:
 Run `npm run build` before the browser suite. If Playwright reports that its browser executable is missing on a non-Windows environment, install its Chromium browser with `npx playwright install chromium` and retry. The tests never send a WhatsApp message.
 
 This table documents commands, not a claim that every check passed or that the business is ready to launch.
+
+## Automatic checks
+
+`.github/workflows/checks.yml` runs a clean install, a high-severity production-dependency scan, lint, type checks, unit tests, the static build and browser tests on pushes and pull requests. A successful run retains the checked site for 14 days. Browser failures retain traces for 7 days.
+
+This workflow has read-only repository access. It has no Azure token, deployment step or PR-comment permission. A successful check is not a public release. The [publishing design](deployment-plan.md#publishing-design-for-approval) describes the separate, approval-gated Azure upload work.
 
 ## Images
 

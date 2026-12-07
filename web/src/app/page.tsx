@@ -10,7 +10,7 @@ import { kitchenPhotos } from "@/data/kitchen";
 export default function HomePage() {
   const catalog = getPublicCatalog();
   const featured = catalog.meals.filter((meal) => meal.featured).slice(0, 3);
-  const hero = kitchenPhotos.find((photo) => photo.category === "Bowls") || kitchenPhotos[0];
+  const hero = kitchenPhotos.find((photo) => photo.category === "Bowls" && !featured.some((meal) => meal.image?.src === photo.src)) || kitchenPhotos[0];
   const gallery = ["Salads", "Wraps", "Meals"].map((category) => kitchenPhotos.find((photo) => photo.category === category)).filter((photo) => photo !== undefined);
   return <>
     <section className="container hero">
@@ -19,7 +19,6 @@ export default function HomePage() {
         <h1>Eat well.<br /><em>Feel good.</em><br />Every day.</h1>
         <p>Salads, wraps, bowls and meals for your everyday appetite. Find something you like, then talk to our team on WhatsApp.</p>
         <div className="button-row"><Link href="/menu/" className="button">Browse the menu <span aria-hidden="true">↗</span></Link><Link href="/kitchen/" className="button secondary">See kitchen photos</Link></div>
-        <p className="hero-footnote"><Leaf size={19} aria-hidden="true" /> Good food. A little less fuss.</p>
         <p className="service-context">Check your delivery area, timing and charges before choosing a meal.{catalog.isPreview ? " This menu contains examples only." : ""}</p>
         <WhatsAppLink message={DELIVERY_INQUIRY} className="text-link">Check delivery availability</WhatsAppLink>
       </div>
@@ -30,7 +29,7 @@ export default function HomePage() {
     </section>
     <section className="values-band" aria-label="Our guiding ambitions"><div className="container values-inner">
       <div><Soup aria-hidden="true" /><p><strong>Flavor</strong><span>Food you want to eat regularly.</span></p></div>
-      <div><Leaf aria-hidden="true" /><p><strong>Balanced eating</strong><span>Protein, fiber, and variety.</span></p></div>
+      <div><Leaf aria-hidden="true" /><p><strong>Choice</strong><span>Salads, wraps, bowls, meals and more.</span></p></div>
       <div><Sun aria-hidden="true" /><p><strong>Affordability</strong><span>Making everyday meals accessible is our goal.</span></p></div>
     </div></section>
     <section className="container section" aria-labelledby="featured-heading">
@@ -47,12 +46,12 @@ export default function HomePage() {
       </ol>
     </div></section>
     <section className="container section story-section" aria-labelledby="story-heading">
-      <figure className="story-illustration"><span className="eyebrow">Rooted in the everyday</span><Image src="/images/story-carrots.svg" alt="Original illustration of two carrots with leafy green tops" width={340} height={290} unoptimized /><figcaption>A fresh start, on your plate.</figcaption></figure>
-      <div><span className="eyebrow">Our founder & mission</span><h2 id="story-heading">About Healthy Nation</h2><p>Healthy Nation aims to make flavorful, balanced meals accessible for everyday eating.</p><p>Our founder, Shivansh Girdhar, holds a degree in Culinary Sciences.</p><Link href="/about/" className="text-link">Read about Healthy Nation <span aria-hidden="true">↗</span></Link></div>
+      <figure className="story-illustration"><Image src="/images/story-carrots.svg" alt="Original illustration of two carrots with leafy green tops" width={340} height={290} unoptimized /></figure>
+      <div><span className="eyebrow">Meet Shivansh</span><h2 id="story-heading">The cook behind Healthy Nation</h2><p>Shivansh Girdhar took his childhood interest in cooking from Punjab to Bangalore, and then Mumbai.</p><p>He studied Culinary Sciences and trained at Marriott. Healthy Nation is where he is putting that training to work.</p><Link href="/about/" className="text-link">Read his story <span aria-hidden="true">↗</span></Link></div>
     </section>
     <section className="container section kitchen-teaser" aria-labelledby="kitchen-heading">
       <div className="section-intro"><div><span className="eyebrow">A closer look</span><h2 id="kitchen-heading">From our kitchen.</h2><p>Food photos from Healthy Nation. Exact dish matches are still being confirmed.</p></div><Link href="/kitchen/" className="text-link">See all kitchen photos <span aria-hidden="true">↗</span></Link></div>
-      <div className="kitchen-grid">{gallery.map((photo) => <figure key={photo.id} className="kitchen-photo"><MealImage meal={{ name: photo.alt, image: { src: photo.src, alt: photo.alt, kind: "photo", width: photo.width } }} width={photo.width} height={photo.height} /><figcaption>{photo.category}</figcaption></figure>)}</div>
+      <div className="kitchen-grid">{gallery.map((photo) => <figure key={photo.id} className="kitchen-photo"><MealImage meal={{ name: photo.alt, image: { src: photo.src, alt: photo.alt, kind: "photo", width: photo.width } }} width={photo.width} height={photo.height} sizes="(max-width: 760px) 50vw, 33vw" /><figcaption>{photo.category}</figcaption></figure>)}</div>
     </section>
     <section className="container"><div className="plan-teaser"><div><span className="eyebrow">Team-managed plans</span><h2>Meal plans for your week</h2><p>Explore example plans, then ask our team about current options. The examples are not available offers. No automatic renewal or recurring billing.</p></div><Link href="/plans/" className="button">Explore example plans <span aria-hidden="true">↗</span></Link></div></section>
     <section className="container section faq-teaser" aria-labelledby="home-faq-heading">

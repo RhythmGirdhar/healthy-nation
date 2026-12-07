@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { GraduationCap, Leaf, Heart, UtensilsCrossed } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 import { business } from "@/data/business";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import styles from "../content.module.css";
 
 export const metadata: Metadata = {
   title: "About us",
-  description: "Meet Healthy Nation founder Shivansh Girdhar, who holds a degree in Culinary Sciences, and discover our ambition for flavorful everyday meals.",
+  description: "Shivansh Girdhar studied Culinary Sciences, trained at Marriott and started Healthy Nation to make healthy food an everyday meal.",
 };
 
 export default function AboutPage() {
@@ -16,76 +15,51 @@ export default function AboutPage() {
   return (
     <div className={styles.page}>
       <span className={styles.eyebrow}>About us</span>
-      <h1 className={styles.title}>About Healthy Nation</h1>
+      <h1 className={styles.title}>The cook behind Healthy Nation</h1>
       <p className={styles.lede}>
-        Healthy Nation offers individual meals. Browse the menu for dishes and
-        prices, or ask the team about current meal plans and delivery.
+        Shivansh Girdhar wanted to cook long before he started Healthy Nation.
+        He has carried that childhood interest from Punjab to Bangalore, and
+        then Mumbai.
       </p>
 
-      <section className={`${styles.founder}${!founder.portrait ? ` ${styles.founderTextOnly}` : ""}`} aria-labelledby="founder-heading">
-        {founder.portrait && <div className={styles.portrait}>
-            <Image
-              src={founder.portrait.src}
-              alt={founder.portrait.alt}
-              fill
-              sizes="(max-width: 700px) 90vw, 460px"
-              className={styles.portraitImage}
-            />
-        </div>}
+      <section className={`${styles.founder} ${styles.founderTextOnly}`} aria-labelledby="founder-heading">
         <div className={styles.founderCopy}>
-          <span className={styles.eyebrow}>Meet the founder</span>
           <h2 id="founder-heading">{founder.name}</h2>
           <p className={styles.qualification}>
             <GraduationCap size={22} aria-hidden="true" />
             {founder.qualification}
           </p>
           <p>
-            Shivansh Girdhar founded Healthy Nation. He holds a degree in
-            Culinary Sciences.
+            He studied Culinary Sciences, trained at Marriott and has also
+            trained in healthy food. Healthy Nation is where he is putting
+            that training to work.
           </p>
           <p>
-            Our goal is to make nutritious, good-tasting meals more affordable.
-            You can order individual meals or ask about a meal plan through WhatsApp.
-            The team confirms the menu, price, and delivery before accepting an order.
+            He started it to make healthy food an everyday meal, and to price
+            it like one. On the menu, that means paneer and chicken meals,
+            peri peri wraps, hummus bowls, salads and smoothies.
           </p>
-          <WhatsAppLink message="Hi Shivansh! I'd like to learn about Healthy Nation and your current meal options.">
-            Message Shivansh
-          </WhatsAppLink>
+          <p>
+            Food safety and quality matter to him. If you have an allergy or
+            a dietary need, tell the team before you order so they can discuss
+            the ingredients and preparation with you.
+          </p>
+          <p>
+            He is also researching how nutritional needs change as we get
+            older. That is work for a later stage of Healthy Nation.
+          </p>
           <Link href="/kitchen/" className="text-link">See photos from our kitchen</Link>
         </div>
       </section>
 
-      <section aria-labelledby="values-heading">
-        <span className={styles.eyebrow}>Our priorities</span>
-        <h2 className={styles.sectionTitle} id="values-heading">What matters to us</h2>
-        <div className={styles.values}>
-          <article className={styles.value}>
-            <UtensilsCrossed size={28} aria-hidden="true" />
-            <h3>Taste</h3>
-            <p>Meals should be enjoyable as well as nutritious.</p>
-          </article>
-          <article className={styles.value}>
-            <Leaf size={28} aria-hidden="true" />
-            <h3>Balanced choices</h3>
-            <p>Protein, fiber, and variety guide our menu planning. Ask the team to confirm ingredients, portions, and nutrition for a particular meal.</p>
-          </article>
-          <article className={styles.value}>
-            <Heart size={28} aria-hidden="true" />
-            <h3>Affordability</h3>
-            <p>We want meals that fit everyday budgets. Contact us for current prices and plan options.</p>
-          </article>
-        </div>
-      </section>
-
       <aside className={styles.contactCard}>
-        <h2>Contact Healthy Nation</h2>
+        <h2>See what&apos;s cooking</h2>
         <p>
-          Browse the menu or contact
-          Shivansh at {business.phoneDisplay} for current meals and plans.
-          The team confirms availability, pricing, and delivery before accepting an order.
+          Pick dishes from the menu and send your request on WhatsApp.
+          The team will confirm availability, delivery and the final price.
         </p>
         <div className={styles.actions}>
-          <Link href="/menu/" className="button secondary">View menu</Link>
+          <Link href="/menu/" className="button">View menu</Link>
           <WhatsAppLink>Chat with the team</WhatsAppLink>
         </div>
       </aside>

@@ -221,6 +221,16 @@ describe("untrusted inquiry draft parsing", () => {
 });
 
 describe("inquiry message generation", () => {
+  it("omits a lone Standard option but retains a meaningful sole option", () => {
+    const snapshot = structuredClone(catalog);
+    snapshot.meals[0].options = ["Standard"];
+    expect(buildInquiryMessage(draft(), snapshot)).not.toContain("Option:");
+    snapshot.meals[0].options = ["Dressing on the side"];
+    const input = draft();
+    input.items[0].option = "Dressing on the side";
+    expect(buildInquiryMessage(input, snapshot)).toContain("Option: Dressing on the side");
+  });
+
   it("includes each meal selection unambiguously without implying order acceptance", () => {
     const input = draft();
     input.items.push({

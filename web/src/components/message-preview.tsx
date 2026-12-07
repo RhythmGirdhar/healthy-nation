@@ -12,7 +12,12 @@ export function MessagePreview({ message, decision }: { message: string; decisio
   const text = useRef<HTMLPreElement>(null);
   const [copyStatus, setCopyStatus] = useState("");
   const [handoffError, setHandoffError] = useState("");
-  const { draft, snapshot, contact, checkedAt, needsReview, refreshing, refreshCatalog, error } = useRequest();
+  const { draft, snapshot, contact, checkedAt, needsReview, refreshing, refreshCatalog, error, issues, acknowledgeCatalog } = useRequest();
+  const offer = draft.purpose === "meals" || draft.purpose === "plan";
+  const sample = snapshot.isPreview || (draft.purpose === "meals"
+    ? draft.items.some((item) => snapshot.meals.find((meal) => meal.id === item.mealId)?.isSample)
+    : draft.purpose === "plan" && snapshot.plans.find((plan) => plan.id === draft.planId)?.isSample);
+  const blockedTitle = offer && sample ? "Sample preview only." : needsReview ? "Review menu changes." : "WhatsApp is not ready yet.";
 
   function close() { dialog.current?.close(); }
   async function copy() {
@@ -54,15 +59,21 @@ export function MessagePreview({ message, decision }: { message: string; decisio
           setCopyStatus("Message selected. Use your device’s Copy command.");
         }}>Select message</button></div>
         <p role="status" aria-live="polite" className="small-note">{copyStatus}</p>
-        <div className="notice">
-          {refreshing ? <p role="status">Checking the latest menu before preparing your WhatsApp link…</p> : decision.allowed ? <p><strong>WhatsApp opens in a new tab.</strong> Opening the link shares the prepared draft with WhatsApp before you press Send. Only you send it to the team; the team still needs to confirm availability, final price, and delivery.</p> : <p><strong>Local preview only.</strong> {decision.reason || "This request is not eligible for handoff."} You can review or copy the draft. Resolve the issue above before opening WhatsApp with this request.</p>}
+        <div className="notice" id="message-preview-privacy">
+          {refreshing ? <p role="status">Checking the latest menu before preparing your WhatsApp link…</p> : decision.allowed ? <p><strong>WhatsApp opens in a new tab.</strong> Opening the link shares the prepared draft with WhatsApp before you press Send. Only you send it to the team; the team still needs to confirm availability, final price, and delivery.</p> : <p><strong>{blockedTitle}</strong> {decision.reason || "This request cannot be sent yet."} You can still copy the draft or go back to change your selection.</p>}
         </div>
+        {needsReview && <section aria-label="Review menu changes" className="catalog-issues">
+          <h3>Menu changes</h3>
+          <ul>{issues.map((issue, index) => <li key={`${index}:${issue}`}>{issue}</li>)}</ul>
+          {!checkedAt && <p>Check the menu again before confirming these changes.</p>}
+          <button type="button" className="button secondary" disabled={!checkedAt || refreshing} onClick={acknowledgeCatalog}>I reviewed the menu changes</button>
+        </section>}
         {error && <p role="alert" className="form-error">{error}</p>}
         {handoffError && <p role="alert" className="form-error">{handoffError}</p>}
         {(draft.purpose === "meals" || draft.purpose === "plan") && <button type="button" className="text-button" disabled={refreshing} onClick={() => { setHandoffError(""); void refreshCatalog(); }}>{refreshing ? "Checking menu…" : "Check menu again"}</button>}
         <div className="dialog-actions">
           <button type="button" className="button secondary" onClick={close}>Back to request</button>
-          {decision.allowed && decision.url && <a href={decision.url} className="button" target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" aria-describedby="whatsapp-privacy" onClick={(event) => {
+          {decision.allowed && decision.url && <a href={decision.url} className="button" target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" aria-describedby="message-preview-privacy" onClick={(event) => {
             const fresh = checkedAt !== null && Date.now() - checkedAt < 60000 && !needsReview;
             const current = getHandoffDecision(draft, snapshot, contact, { fresh, now: new Date() });
             if (!current.allowed || current.url !== decision.url) {

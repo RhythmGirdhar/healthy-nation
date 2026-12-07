@@ -47,18 +47,19 @@ function MealLine({ item, index, meal }: { item: DraftItem; index: number; meal?
       <span className="eyebrow">{meal?.isSample ? "Sample meal" : "Meal selection"}</span>
       <h2>{name}</h2>
       <p className="line-price">{meal ? formatPrice(meal.price) : "Price unavailable"}</p>
+      {meal && meal.price !== null && item.quantity > 1 && <p className="small-note">Line subtotal: {formatPrice(meal.price * item.quantity)}</p>}
       {meal && <p className="small-note">{meal.portion}</p>}
       {meal && <details className="line-food-details"><summary>Ingredients & allergen notes</summary><h3>{meal.isSample ? "Illustrative ingredients" : "Ingredients"}</h3>{meal.ingredients.length ? <ul>{meal.ingredients.map((ingredient) => <li key={ingredient}>{ingredient}</li>)}</ul> : <p>Ingredients are not provided in the menu. Confirm with the team.</p>}<h3>Allergen information</h3>{meal.allergens.length ? <ul>{meal.allergens.map((allergen) => <li key={allergen}>{allergen}</li>)}</ul> : <p>Allergens and cross-contact information are not provided. Check before ordering.</p>}{meal.isSample && <p>Verification is pending. Do not use these sample notes to assess dietary suitability.</p>}</details>}
       {!meal && <p className="form-error">This meal is no longer in the catalog. Remove it or browse the current menu; it has not been silently removed.</p>}
       {meal && !meal.available && <p className="form-error">This meal is currently unavailable. Remove it before requesting available offers.</p>}
-      {meal ? <div className="field">
+      {meal ? meal.options.length > 1 || invalidOption ? <div className="field">
         <label htmlFor={`line-option-${index}`}>Option for {meal.name}</label>
         <select id={`line-option-${index}`} name={`line-option-${index}`} value={item.option} disabled={!ready} aria-invalid={invalidOption} onChange={(event) => changeOption(event.target.value)}>
-          {invalidOption && <option value={item.option} disabled>Previous option unavailable — choose again</option>}
+          {invalidOption && <option value={item.option} disabled>Previous option unavailable. Choose again.</option>}
           {meal.options.map((option) => <option key={option}>{option}</option>)}
         </select>
         {invalidOption && <p className="form-error">The previous option is no longer supported. Choose a current option.</p>}
-      </div> : <p>Previous option: {item.option}</p>}
+      </div> : item.option !== "Standard" && <p>Meal option: {item.option}</p> : <p>Previous option: {item.option}</p>}
       <div className="quantity-row">
         <div className="quantity-control" role="group" aria-label={`Quantity for ${name}`}>
           <button type="button" disabled={!ready || item.quantity <= 1} aria-label={`Decrease quantity of ${name}`} onClick={() => updateDraft((current) => ({ ...current, items: current.items.map((line) => matches(line) ? { ...line, quantity: Math.max(1, line.quantity - 1) } : line) }), `${name} quantity decreased.`)}>−</button>
@@ -99,7 +100,7 @@ export function RequestReview() {
     try {
       const time = new Date(now || snapshot.publication.publishedAt);
       const body = buildInquiryMessage(draft, snapshot, time);
-      message = (offer && isSample ? "SAMPLE PREVIEW — NOT A CONFIRMED OFFER.\n\n" : offer && !fresh ? "LOCAL DRAFT — CURRENT MENU CHECK PENDING. NOT A CONFIRMED ORDER.\n\n" : "") + body;
+      message = (offer && isSample ? "SAMPLE PREVIEW. NOT A CONFIRMED OFFER.\n\n" : offer && !fresh ? "LOCAL DRAFT. CURRENT MENU CHECK PENDING. NOT A CONFIRMED ORDER.\n\n" : "") + body;
       decision = getHandoffDecision(draft, snapshot, request.contact, { fresh, now: time });
       if (offer && needsReview) decision = { ...decision, allowed: false, url: null, reason: "The catalog changed. Review the issues below and acknowledge the updated details before handoff." };
     } catch (failure) {
@@ -134,7 +135,7 @@ export function RequestReview() {
             updateDraft((current) => ({ ...current, items: [], requestedDate: "" }), "Meal draft cleared. Your plan draft is unchanged. Undo is available.", true);
             focusUndo();
           }}>Clear meal draft</button></div>}
-          {draft.items.map((item, index) => <MealLine key={`${item.mealId}:${index}`} item={item} index={index} meal={snapshot.meals.find((meal) => meal.id === item.mealId)} />)}
+          {draft.items.map((item, index) => <MealLine key={`${item.mealId}:${item.option}`} item={item} index={index} meal={snapshot.meals.find((meal) => meal.id === item.mealId)} />)}
         </>}
         {draft.purpose === "plan" && draft.planId && <article className="request-plan">
           <span className="eyebrow">{plan?.isSample ? "Sample plan discussion" : "Plan discussion"}</span><h2>{plan?.name || "Unavailable plan"}</h2>
@@ -145,9 +146,9 @@ export function RequestReview() {
             focusUndo();
           }}>Remove plan</button></div>
         </article>}
-        {empty && <div className="empty-state"><span className="empty-leaf" aria-hidden="true">↗</span><h2>Room for something good.</h2><p>{draft.purpose === "plan" ? "Choose a plan to start a separate plan conversation. Your individual meals will not be included." : "Your meal request starts empty. Explore the menu, choose a supported option, and come back to review."}</p><Link href={draft.purpose === "plan" ? "/plans/" : "/menu/"} className="button">{draft.purpose === "plan" ? "Explore meal plans" : "Browse the menu"}</Link><WhatsAppLink className="text-link">Ask about the current menu</WhatsAppLink></div>}
-        {draft.purpose === "general" && <div className="inquiry-card"><span className="eyebrow">No selections required</span><h2>Let’s start with a question.</h2><p>Ask about the current menu, pricing, delivery area, and how to request a meal. No saved meals or plans are included.</p><p className="small-note">You can add your question directly in WhatsApp. Please don’t include medical or payment information in a website draft.</p></div>}
-        {draft.purpose === "catering" && <div className="inquiry-card"><span className="eyebrow">For your team</span><h2>A better kind of team break.</h2><p>Start a catering conversation. Service details, menus, headcount limits, availability, and pricing need team confirmation. No saved meals or plans are included.</p><div className="field"><label htmlFor="catering-headcount">Approximate headcount (optional)</label><input id="catering-headcount" name="headcount" type="text" inputMode="numeric" pattern="[1-9][0-9]*" maxLength={6} autoComplete="off" value={draft.headcount} disabled={!ready} onChange={(event) => updateDraft((current) => ({ ...current, headcount: event.target.value.replace(/[^0-9]/g, "") }), "Approximate catering headcount updated.")} placeholder="For example, 20…" /></div></div>}
+        {empty && <div className="empty-state"><span className="empty-leaf" aria-hidden="true">↗</span><h2>{draft.purpose === "plan" ? "No plan selected" : "Your request is empty"}</h2><p>{draft.purpose === "plan" ? "Choose a plan to start a separate plan conversation. Your individual meals will not be included." : "Browse the menu and add the dishes you want. You can review quantities here."}</p><Link href={draft.purpose === "plan" ? "/plans/" : "/menu/"} className="button">{draft.purpose === "plan" ? "Explore meal plans" : "Browse the menu"}</Link><WhatsAppLink className="text-link">Ask about the current menu</WhatsAppLink></div>}
+        {draft.purpose === "general" && <div className="inquiry-card"><span className="eyebrow">No selections required</span><h2>Ask the team</h2><p>Ask about the current menu, pricing, delivery area, and how to request a meal. No saved meals or plans are included.</p><p className="small-note">You can add your question directly in WhatsApp. Please don’t include medical or payment information in a website draft.</p></div>}
+        {draft.purpose === "catering" && <div className="inquiry-card"><span className="eyebrow">For your team</span><h2>Food for your group or event</h2><p>Start a catering conversation. Service details, menus, headcount limits, availability, and pricing need team confirmation. No saved meals or plans are included.</p><div className="field"><label htmlFor="catering-headcount">Approximate headcount (optional)</label><input id="catering-headcount" name="headcount" type="text" inputMode="numeric" pattern="[1-9][0-9]*" maxLength={6} autoComplete="off" value={draft.headcount} disabled={!ready} onChange={(event) => updateDraft((current) => ({ ...current, headcount: event.target.value }), "Approximate catering headcount updated.")} placeholder="For example, 20…" /></div></div>}
         {!empty && draft.purpose !== "general" && <div className="request-date field">
           <label htmlFor={dateId}>{draft.purpose === "plan" ? "Requested start date" : draft.purpose === "catering" ? "Preferred event date" : "Preferred meal date"} (optional)</label>
           <input id={dateId} name={dateId} type="date" min={today || undefined} autoComplete="off" value={date} disabled={!ready} aria-invalid={dateInvalid} aria-describedby={`${dateId}-help${dateInvalid ? ` ${dateId}-error` : ""}`} onChange={(event) => {
@@ -175,7 +176,7 @@ export function RequestReview() {
           <p className="small-note">The latest menu is checked when you preview a meal request. Your selections stay here if that check fails.</p>
           {(error || needsReview) && <button type="button" className="button secondary" disabled={!ready || refreshing} onClick={request.refreshCatalog}>{refreshing ? "Checking menu…" : "Check menu again"}</button>}
           {!!issues.length && <div className="catalog-issues" role="status" aria-live="polite"><h3>Menu changes</h3><ul>{issues.map((issue, index) => <li key={`${index}:${issue}`}>{issue}</li>)}</ul></div>}
-          {needsReview && <button type="button" className="button secondary" disabled={!checkedAt || refreshing} onClick={request.acknowledgeCatalog}>I reviewed the menu changes</button>}
+          {needsReview && <>{!checkedAt && <p className="small-note">Check the menu again before confirming these changes.</p>}<button type="button" className="button secondary" disabled={!checkedAt || refreshing} onClick={request.acknowledgeCatalog}>I reviewed the menu changes</button></>}
         </div>}
         <WhatsAppLink className="text-link">Ask about the current menu</WhatsAppLink>
         <details className="next-steps"><summary>How WhatsApp requests work</summary><ol><li>You review your inquiry.</li><li>You choose whether to send it.</li><li>The team agrees the details and confirms your order.</li></ol><p>The general question link does not include your selections. Opening WhatsApp shares its prepared draft with WhatsApp; you still press Send yourself. Nothing is reserved, charged or accepted by this website.</p></details>

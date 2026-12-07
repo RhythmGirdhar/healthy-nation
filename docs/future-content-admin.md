@@ -23,6 +23,8 @@ The existing TypeScript modules should load and validate those files; rendering 
 
 JSON is the near-term editing format, not the final experience for the owner. Changes still require a validated build and publication until the admin workflow is implemented.
 
+An agent app is a practical first editor. The founder can use their own GitHub account to propose changes to these files. The planned GitHub-to-Azure release path checks and publishes approved changes without relying on this computer. See the [publishing design](deployment-plan.md#changes-from-the-founders-agent-app). This does not require the separate admin application below.
+
 ## Owner experience
 
 1. Sign into the private content editor.
@@ -60,7 +62,7 @@ The editor should also make routine actions quick: mark a meal unavailable, chan
 - Avoid deleting an image while a live release still references it. Archive unused assets and provide recovery.
 - Keep the original and web derivatives separate when needed.
 
-This should support both menu photography and Shivansh's founder photo.
+This should support approved menu photography. The current About page needs no founder photo.
 
 ## Possible implementation paths
 

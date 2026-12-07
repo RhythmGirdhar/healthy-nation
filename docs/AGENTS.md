@@ -12,7 +12,8 @@ Read the [documentation index](README.md), [product brief](product-brief.md), [a
 - V1 is a public, read-only meal/plan storefront. Customers prepare requests and manually send them through WhatsApp. The team explicitly confirms availability, price, payment arrangements, and delivery.
 - A selected meal is not reserved. Opening WhatsApp is not proof of sending, payment, acceptance, or fulfillment.
 - Do not add checkout, automatic recurring billing, customer accounts, a transactional database, a CMS, or deployment resources to V1 without an explicit scope decision.
-- The founder is **Shivansh Girdhar**, who holds a **degree in Culinary Sciences**. The owner supplied **+91 81049 60748** and a five-page menu PDF containing 55 priced dishes. The real dishes can be requested; the example plans remain preview-only. Do not invent recipes, allergens, portions, nutrition, per-dish photos, additional biography, or delivery coverage.
+- The founder is **Shivansh Girdhar**, who holds a **degree in Culinary Sciences**. Approved story: Punjab to Bangalore to Mumbai, childhood interest in cooking, Marriott training and healthy-food training. Nutrition research for ageing is future work, not a current specialist service. The About page stays text-only at the owner's request.
+- The owner supplied **+91 81049 60748** and a five-page menu PDF containing 55 priced dishes. The real dishes can be requested; the example plans remain preview-only. Do not invent recipes, allergens, portions, nutrition, exact dish/photo matches, additional biography, certifications or delivery coverage.
 - Keep general, meal, plan, and catering inquiries distinct. Do not quietly include an inactive selection in a different inquiry.
 
 ## Architecture guidance

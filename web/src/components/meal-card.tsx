@@ -6,9 +6,9 @@ import { AddMealForm } from "./selection-controls";
 
 export function MealCard({ meal, query = "", onNavigate, quickAdd = false }: { meal: Meal; query?: string; onNavigate?: () => void; quickAdd?: boolean }) {
   return <article className={`meal-card accent-${meal.accent}`}>
-    <Link href={`/menu/${meal.slug}/${query ? `?${query}` : ""}`} className="meal-card-link" onClick={onNavigate} aria-label={`Explore ${meal.name}${meal.isSample ? " — sample dish" : ""}`}>
+    <Link href={`/menu/${meal.slug}/${query ? `?${query}` : ""}`} className="meal-card-link" onClick={onNavigate}>
       <div className={`meal-art${meal.image && meal.image.kind !== "illustration" ? " has-photo" : ""}`}>
-        <MealImage meal={meal} width={400} height={330} />
+        <MealImage meal={meal} width={400} height={330} sizes={quickAdd ? "(max-width: 760px) 140px, 33vw" : "(max-width: 760px) 100vw, 33vw"} />
         {meal.image && <span className="image-label">{meal.image.kind === "illustration" ? "Illustration" : meal.image.kind === "example-photo" ? "Example photo" : "Kitchen photo"}</span>}
       </div>
       <div className="meal-copy">

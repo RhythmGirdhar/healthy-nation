@@ -250,7 +250,7 @@ These are future changes, not reasons to add a database or payments to the read-
 3. Whether the request-review step is clear enough before opening WhatsApp.
 4. Whether the simple read-only backend and code-edited menu are sufficient for launch.
 
-The owner supplied founder **Shivansh Girdhar**, his **degree in Culinary Sciences**, WhatsApp **+91 81049 60748**, and a menu PDF containing **55 priced dishes**. Unprovided descriptions, ingredients, allergens, portions, and unmapped photographs remain explicitly unknown. The example plans are not promoted to real offers. Domains **thehealthynation.in** and **healthynation.co.in** are recorded; canonical-domain selection, hosting, and DNS remain deferred.
+The owner supplied founder **Shivansh Girdhar**, his **degree in Culinary Sciences**, WhatsApp **+91 81049 60748**, and a menu PDF containing **55 priced dishes**. Unprovided descriptions, ingredients, allergens, portions, and unmapped photographs remain explicitly unknown. The example plans are not promoted to real offers. The requested primary domain is **healthynation.co.in**. Hosting and DNS are planned in the [Azure publishing proposal](deployment-plan.md), not deployed.
 
 ## Work status
 

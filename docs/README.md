@@ -14,7 +14,7 @@ This folder is the home for project requirements, architecture, design, reviews,
 | [Founder questions](founder-questions.md) | Questions to confirm delivery, food details, photos, plans and operating policies. |
 | [Development guide](development.md) | Repository layout, local commands, configuration, and current implementation limitations. |
 | [Azure deployment plan](deployment-plan.md) | Proposed hosting, costs, credit restrictions, release stages and domain setup for `healthynation.co.in`. No deployment has run. |
-| [Content editing](content-editing.md) | Founder/contact facts, portrait setup, editable catalog, and safe sample-to-live publication. |
+| [Content editing](content-editing.md) | Founder/contact facts, editable catalog, and safe sample-to-live publication. |
 | [Future content editor](future-content-admin.md) | A separate self-service admin UI for meals, plans, contact settings, photo uploads, previews, and publishing. |
 | [Agent guidance](AGENTS.md) | Project-specific rules for contributors and coding agents. |
 
@@ -23,7 +23,7 @@ This folder is the home for project requirements, architecture, design, reviews,
 | Area | Status |
 | --- | --- |
 | Brand | Confirmed: **Healthy Nation**, supplied green-and-white logo. |
-| Founder and contact | Confirmed: Shivansh Girdhar, degree in Culinary Sciences; WhatsApp **+91 81049 60748**. Founder photograph not supplied. |
+| Founder and contact | Confirmed: Shivansh Girdhar, degree in Culinary Sciences, Marriott and healthy-food training; WhatsApp **+91 81049 60748**. The About page stays text-only by request. |
 | Menu and photos | 55 priced dishes imported from the supplied PDF. All 75 unique supplied food photos are in the kitchen gallery. Fifty-two dishes use labelled example photos; exact matches and food facts need confirmation. Sample plans remain protected. |
 | Application stack | Confirmed: Next.js and TypeScript in one project. |
 | Content management | Confirmed: editable content files first; CMS/admin later. |

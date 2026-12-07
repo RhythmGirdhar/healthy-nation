@@ -71,7 +71,10 @@ function reducer(state: State, action: Action): State {
           status: action.message, error: "",
         };
       } catch (failure) {
-        return { ...state, error: failure instanceof Error ? failure.message : "That change could not be saved. Check the quantity, date, and selected option, then try again." };
+        const message = failure instanceof Error && failure.message.includes("headcount:")
+          ? "That number of people was not saved. Enter a whole number starting from 1, or leave it blank."
+          : failure instanceof Error ? failure.message : "That change could not be saved. Check the quantity, date, and selected option, then try again.";
+        return { ...state, error: message };
       }
     case "undo": {
       const needsReview = state.undo ? needsActiveReview(state.undo) : state.needsReview;
@@ -103,7 +106,7 @@ function reducer(state: State, action: Action): State {
         ...state,
         draft: { ...state.draft, catalogRevision: state.snapshot.publication.revision,
           pendingReview: state.draft.pendingReview.filter((purpose) => purpose !== state.draft.purpose) },
-        needsReview: false, undo: null, change: state.change + 1,
+        needsReview: false, issues: [], undo: null, change: state.change + 1,
         status: "Catalog changes acknowledged. Invalid or unavailable selections still need correction.",
       };
   }

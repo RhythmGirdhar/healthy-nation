@@ -21,7 +21,7 @@ Exact UI color tokens, typography, and any alternate logo formats remain design 
 
 ## Confirmed founder and contact
 
-The founder is **Shivansh Girdhar**, who holds a **degree in Culinary Sciences**. The About page states only supplied facts. It has no portrait block until an approved photo is available.
+The founder is **Shivansh Girdhar**, who holds a **degree in Culinary Sciences**. The owner supplied his Punjab, Bangalore and Mumbai background, childhood interest in cooking, Marriott training and healthy-food training. Research into nutrition as people age is future work, not a current specialist service. The About page stays text-only at the owner's request.
 
 The owner supplied **+91 81049 60748** for WhatsApp contact and **Healthy Nation Online Menu.pdf**, containing 55 priced dishes. General, catering, and real-menu meal requests link to that number after review; example meal plans remain local previews. The team still confirms availability, delivery, and the final total.
 

@@ -9,29 +9,17 @@ The owner supplied the following facts:
 - Brand: **Healthy Nation**, with the supplied green-and-white logo.
 - Founder: **Shivansh Girdhar**.
 - Education: **Degree in Culinary Sciences**.
+- Founder story: Punjab to Bangalore to Mumbai, a childhood interest in cooking, Marriott training and further training in healthy food.
+- Direction: affordable nutritious food, food quality and safe preparation. Research into changing nutritional needs with age is future work, not a current specialist service.
 - Public WhatsApp contact: **+91 81049 60748**.
 
 These live in [`web/content/business.json`](../web/content/business.json), loaded by the TypeScript business module. Edit `contact.phoneNumber` to change the WhatsApp number; use the digits-only form with country code (`918104960748`). The display format is derived from that one value so it does not drift from the link. This is an owner-approved public contact setting, not a secret or proof of technical account ownership.
 
-Do not add a university, graduation year, awards, professional history, nutrition credentials, or quotes that have not been supplied.
+Do not add a university, graduation year, awards, Marriott location or employment, nutrition credentials, endorsements or quotes that have not been supplied.
 
 ## Founder photograph
 
-No founder portrait has been supplied. The About page shows the confirmed biography without an empty photo block, a fabricated person or a stock portrait.
-
-When an approved photo is available:
-
-1. Prepare a suitably sized, optimized local image and place it in `web/public/images`.
-2. Set `founder.portrait` in `web/content/business.json` to an object such as:
-
-```json
-{
-  "src": "/images/shivansh-girdhar.webp",
-  "alt": "Shivansh Girdhar, founder of Healthy Nation"
-}
-```
-
-3. Check the crop, alternative text, mobile layout, and file size. The founder card uses a portrait container, so ensure important content is not cropped out.
+The owner does not want a founder portrait. Keep the About page text-only. Do not treat a missing photo as a launch blocker or substitute a stock portrait. The reserved `founder.portrait` field stays `null` and is not rendered.
 
 Keep the original supplied logo under `assets/brand`. Web derivatives are separate assets.
 
@@ -45,7 +33,7 @@ The PDF did not provide full recipes, allergens, portions, a weekly schedule, or
 
 The example meal plans remain `isSample: true` with `price: null`, so they cannot be sent as live offers even though the actual dishes can. Sample and real entries can coexist; eligibility is checked for the selected items, not inferred from the phone number alone.
 
-Domain names reported by the owner are recorded in `business.json`: **thehealthynation.in** and **healthynation.co.in**. Neither has been selected as canonical or connected through DNS by this work.
+Domain names reported by the owner are recorded in `business.json`: **thehealthynation.in** and **healthynation.co.in**. The requested primary domain is **healthynation.co.in**. DNS has not been connected by this work.
 
 ## Supplied kitchen photos
 
@@ -89,8 +77,8 @@ Correct urgent unavailability through the same validated publishing process. A r
 
 ## Domain and social profiles
 
-Service coverage, operating hours, and Facebook remain unconfirmed. The Instagram handle `@healthy.nation.in` is printed in the supplied menu and is linked in the footer. The two reported domains are recorded, but the primary domain and hosting/DNS configuration are still undecided.
+Service coverage, operating hours, and Facebook remain unconfirmed. The Instagram handle `@healthy.nation.in` is printed in the supplied menu and is linked in the footer. Azure hosting at **healthynation.co.in** is planned; account eligibility and hosting/DNS configuration remain open.
 
 Hosting and DNS are a later step. Editing these files does not deploy the website.
 
-The separate [future content-editor proposal](future-content-admin.md) covers the owner's eventual browser-based editing, photo uploads, and publishing experience. It is not part of the current V1 implementation.
+For now, the founder can edit this repository from their agent app with their own GitHub access. Review the change before merging. The [publishing proposal](deployment-plan.md#changes-from-the-founders-agent-app) explains the planned automated release path. The separate [future content-editor proposal](future-content-admin.md) covers eventual form-based editing and photo uploads.

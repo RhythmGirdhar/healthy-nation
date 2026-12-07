@@ -8,9 +8,10 @@ export const metadata: Metadata = { title: "The menu", description: "Browse Heal
 
 export default function MenuPage() {
   const catalog = getPublicCatalog();
+  const meals = [...catalog.meals.filter((meal) => meal.category !== "Sides"), ...catalog.meals.filter((meal) => meal.category === "Sides")];
   return <div className="container menu-page">
     <header className="menu-intro"><span className="eyebrow">{catalog.isPreview ? "Sample dishes" : "Healthy Nation menu"}</span><h1>Find your next meal.</h1><p>Search dishes, choose a category, or add a favorite straight to your request.</p><p className="service-context">{catalog.isPreview ? "Sample dishes, not available offers. " : "Listed prices are shown below. "}Confirm availability, delivery timing and charges with the team. Dish images marked as examples are not confirmed matches.</p><WhatsAppLink message={DELIVERY_INQUIRY} className="text-link">Check delivery availability</WhatsAppLink></header>
-    <Suspense fallback={<MenuFallback meals={catalog.meals} />}><MenuBrowser meals={catalog.meals} /></Suspense>
+    <Suspense fallback={<MenuFallback meals={meals} />}><MenuBrowser meals={meals} /></Suspense>
     <p className="small-note section-note">Veg/non-veg labels follow the supplied menu; unlabeled items are marked &quot;Not specified&quot;. Ingredients, allergens, serving sizes, and nutrition were not listed. Confirm these details before ordering.</p>
   </div>;
 }

@@ -22,7 +22,7 @@ export default function KitchenPage() {
     {categories.map((category) => <section key={category} className="kitchen-section" aria-labelledby={`photos-${category.toLowerCase()}`}>
       <h2 id={`photos-${category.toLowerCase()}`}>{category}</h2>
       <div className="kitchen-grid">{kitchenPhotos.filter((photo) => photo.category === category).map((photo) => <figure key={photo.id} className="kitchen-photo">
-        <MealImage meal={{ name: photo.alt, image: { src: photo.src, alt: photo.alt, kind: "photo", width: photo.width } }} width={photo.width} height={photo.height} />
+        <MealImage meal={{ name: photo.alt, image: { src: photo.src, alt: photo.alt, kind: "photo", width: photo.width } }} width={photo.width} height={photo.height} sizes="(max-width: 760px) 50vw, 33vw" />
         <figcaption>{photo.category} <span>Photo {photo.id.slice(-3)}</span></figcaption>
       </figure>)}</div>
     </section>)}
