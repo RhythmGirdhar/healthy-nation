@@ -2,7 +2,7 @@
 
 [Documentation index](README.md) | [Architecture](architecture.md) | [Deployment status](../.azure/deployment-plan.md)
 
-Prepared on 2026-11-30. Publishing design updated on 2026-12-06. This is a proposal, not permission to create resources, change DNS or publish the business website.
+The [learning site](https://orange-field-07caac900.4.azurestaticapps.net/) uses Azure Static Web Apps Free in East Asia. Anyone can open it without signing in. The owner maintains the repository. No DNS records were changed. The Standard plan and custom domain below are proposals for a later business release, not its approval.
 
 ## Recommendation
 
@@ -22,7 +22,7 @@ flowchart LR
 
 The owner confirmed that the $150 monthly credit belongs to a **personal Azure account**, and that this project is being used to learn web development. The next Azure step is a learning/test deployment in that personal subscription. Do not use the work account or its resources.
 
-The personal Azure sign-in is not connected in this CLI yet. Once it is connected, record the selected subscription and supported location before creating resources. The credit offer itself has not been identified. Check its terms once before converting the learning site into a live business service; a personal sign-in alone does not identify the offer. For example, the [Visual Studio monthly benefit](https://azure.microsoft.com/en-us/pricing/member-offers/credit-for-visual-studio-subscribers/) is for development and testing.
+The CLI verified the owner's enabled personal Visual Studio Enterprise Subscription on 2026-12-07. The owner approved East Asia, Free hosting and public access for the learning site. The public Standard base rate for East Asia was rechecked at USD 9/month; this app does not use it. The available credit balance was not checked. The [Visual Studio monthly benefit](https://azure.microsoft.com/en-us/pricing/member-offers/credit-for-visual-studio-subscribers/) is for development and testing.
 
 Keep the learning setup small. There is no need to spend the full allowance. The public business site can use the same release design after its content, domain and subscription are ready.
 
@@ -39,7 +39,7 @@ The current application already has:
 
 The existing local export contains **571 files and 18,800,037 bytes**, about 17.9 MiB. This is below the published Standard single-environment limit of 500 MB and 15,000 files. This measurement is not a new build result or proof that an Azure subscription has capacity.
 
-The source work adds `.github/workflows/checks.yml` for lint, types, unit tests, static build and browser tests. It retains a checked export but has no Azure credential or deployment step. There are no Azure infrastructure definitions or upload workflows. Make release packages only from committed, approved source revisions.
+The subscription template in `infra/main.bicep` creates only the learning group and the Free app. `.github/workflows/checks.yml` runs all checks before the learning upload. It downloads the same run's build artifact, checks the branch head and publishes the files without rebuilding. It compares the public homepage and catalog to that artifact. `LEARNING_SITE_URL` and the app-specific secret are in the branch-restricted GitHub `learning` environment. Only the repository switch `AZURE_LEARNING_DEPLOY_ENABLED` controls these uploads. The proposed business release below is still disabled.
 
 ## Publishing design for approval
 
@@ -68,9 +68,9 @@ Each box has one outgoing arrow so the release order is clear. A failed check st
 | Search visibility | Local and review builds stay out of search. Enable canonical metadata, sitemap and indexing only for the approved public release. Search blocking does not make a preview private. |
 | Recovery | Redeploy a checked, business-approved revision. Do not restore an old menu if its prices or availability are wrong. |
 
-### Changes from the founder's agent app
+### Who edits the site
 
-The first version does not need an admin website. Give the founder's own GitHub account repository access. Do not share your account, Azure password or deployment token.
+The owner maintains the site for now. No founder account, repository invitation or admin website is needed. If the owner delegates editing later, use a separate GitHub account. Do not share the owner's account, Azure password or deployment token. The steps below describe that future option.
 
 1. The founder opens this repository in their agent app and asks for a specific menu or wording change.
 2. The agent edits the same validated content files and shows the change for review.
@@ -181,9 +181,9 @@ For ordinary menu changes, keep the same path: edit JSON or approved photos, rev
 
 ## Resource and capacity checks
 
-Plan for one resource group, one Standard Static Web App and one budget. Add one DNS zone only if the existing DNS provider is unsuitable.
+For learning, plan for one new resource group and one Static Web App. For the later paid site, plan a budget alert. Do not add a DNS zone for the learning site.
 
-Published limits show that the measured file set fits the service. They do **not** show current account usage, regional availability, policy compliance or permission to create resources. Those checks remain blocked until a subscription and location are confirmed. The [deployment status record](../.azure/deployment-plan.md) lists the required checks.
+The learning export fits the Free plan. Azure validated the template and provisioned the app. The [deployment status record](../.azure/deployment-plan.md) gives the checks and the resource names.
 
 Do not add a database, storage account, Functions app, App Service plan, container registry, Front Door, Key Vault or application telemetry service to V1 without a concrete need. Managed hosting already serves the public files and certificates. No application-to-application identity is needed for this static site.
 
@@ -191,9 +191,7 @@ Do not add a database, storage account, Functions app, App Service plan, contain
 
 Allow **about one working day of engineering time** for configuration, release automation and Azure checks once access and content are ready. This is an estimate, not completed work. DNS and certificate delays can extend the elapsed time; allow up to 72 hours for DNS propagation. Founder decisions and account eligibility have no confirmed completion date.
 
-The next approval should cover the publishing design and local file preparation. The owner selected their personal Azure account for learning/testing. Resource creation needs that account connected, an exact subscription and a supported location. DNS changes and business launch remain separate from this learning step. This plan has made none of those changes.
-
-The design question was shown on 2026-12-06 while the owner was unavailable. The owner later clarified the personal learning-account scope. The design choice, exact subscription and location are still open. Source checks run independently; no Azure upload or resource creation is enabled.
+The learning release is separate from launch approval. The custom domain, DNS, a change to paid hosting and business launch still require separate decisions. The learning site asks search engines not to list it; that does not restrict access.
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 ## Current phase
 
-The reviewed V1 storefront runs locally. Architecture/product reviews and two independent customer-role reviews are recorded. The [Azure deployment plan](deployment-plan.md) proposes hosting at `healthynation.co.in`; it does not approve resource creation, DNS changes or public launch. Payments and customer accounts remain deferred.
+The reviewed V1 storefront runs locally and has a public Azure learning environment. Passing checks on the selected release branch publish to that environment only. The [Azure deployment plan](deployment-plan.md) keeps `healthynation.co.in`, DNS and the business launch separate. Payments and customer accounts remain deferred.
 
 Read the [documentation index](README.md), [product brief](product-brief.md), [architecture](architecture.md), [review register](reviews.md) and [customer findings](customer-reviews.md). Preserve the difference between approved requirements, targets, delivered behavior and unconfirmed business facts.
 

@@ -72,7 +72,7 @@ The build produces `web/out`. The start command is a small **local preview serve
 node scripts\serve-static.mjs --port 3001
 ```
 
-The eventual host must serve the generated routes/assets and revalidate `catalog.json` appropriately. The [Azure deployment plan](deployment-plan.md) covers these requirements. Hosting, cache-header configuration at that host, and DNS have not been set up.
+The Azure learning site serves this export. `public/staticwebapp.config.json` sets response headers, disables caching for `catalog.json` and preserves real 404 responses. See the [deployment record](../.azure/deployment-plan.md). Custom DNS is not configured.
 
 ## Public configuration
 
@@ -114,7 +114,7 @@ This table documents commands, not a claim that every check passed or that the b
 
 `.github/workflows/checks.yml` runs a clean install, a high-severity production-dependency scan, lint, type checks, unit tests, the static build and browser tests on pushes and pull requests. A successful run retains the checked site for 14 days. Browser failures retain traces for 7 days.
 
-This workflow has read-only repository access. It has no Azure token, deployment step or PR-comment permission. A successful check is not a public release. The [publishing design](deployment-plan.md#publishing-design-for-approval) describes the separate, approval-gated Azure upload work.
+The check job has no Azure credential. A separate job uploads the same checked files to the learning site only from `rgirdhar-microsoft-readme-refresh`. Pull requests never publish. The app token is stored in the branch-restricted `learning` environment. To pause future uploads, set the repository variable `AZURE_LEARNING_DEPLOY_ENABLED` to `false`. This does not take down the current site.
 
 ## Images
 

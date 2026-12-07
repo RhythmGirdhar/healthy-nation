@@ -10,7 +10,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Healthy Nation | Meals & meal plans", template: "%s | Healthy Nation" },
   description: "Browse Healthy Nation's dishes, listed prices and kitchen photos. Choose your meals and prepare a request for the team on WhatsApp.",
-  robots: getPublicCatalog().isPreview ? { index: false, follow: false } : { index: true, follow: true },
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

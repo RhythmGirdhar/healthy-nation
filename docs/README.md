@@ -13,7 +13,7 @@ This folder is the home for project requirements, architecture, design, reviews,
 | [Customer journey reviews](customer-reviews.md) | Two independent customer-role reviews, applied changes and remaining food/service inputs. |
 | [Founder questions](founder-questions.md) | Questions to confirm delivery, food details, photos, plans and operating policies. |
 | [Development guide](development.md) | Repository layout, local commands, configuration, and current implementation limitations. |
-| [Azure deployment plan](deployment-plan.md) | Proposed hosting, costs, credit restrictions, release stages and domain setup for `healthynation.co.in`. No deployment has run. |
+| [Azure deployment plan](deployment-plan.md) | Public learning site, release controls and separate proposal for `healthynation.co.in`. |
 | [Content editing](content-editing.md) | Founder/contact facts, editable catalog, and safe sample-to-live publication. |
 | [Future content editor](future-content-admin.md) | A separate self-service admin UI for meals, plans, contact settings, photo uploads, previews, and publishing. |
 | [Agent guidance](AGENTS.md) | Project-specific rules for contributors and coding agents. |
@@ -33,7 +33,7 @@ This folder is the home for project requirements, architecture, design, reviews,
 | Application | Working local storefront, dish pages, plans, request review, About, FAQ, Catering and kitchen gallery under `web`. |
 | Request flow | Multi-meal selection, filter restoration, separate inquiry dates, same-tab storage, purpose-specific change review, copy and manual WhatsApp sending. |
 | Independent reviews | Architecture/product and customer-role passes completed. The review documents distinguish historical design findings, implemented fixes and business inputs. |
-| Hosting, domain, DNS | Owner requested Azure hosting at **healthynation.co.in**. A deployment plan is recorded; subscription eligibility, resource creation and DNS changes are not approved or completed. **thehealthynation.in** remains unchanged. |
+| Hosting, domain, DNS | The [learning site](https://orange-field-07caac900.4.azurestaticapps.net/) uses a Free Static Web App in East Asia. No sign-in is required. No custom domain or DNS record was changed. |
 | Design reference | The current design view uses the real local app. The original sample prototype is preserved as a historical review artifact. Source publication is not a deployment. |
 
 Local checks do not establish business readiness, production performance or a complete accessibility audit. Confirm the [founder inputs](founder-questions.md) before launch.

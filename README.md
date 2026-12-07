@@ -4,7 +4,9 @@
 
 A food website for finding meals, exploring meal-plan options and preparing WhatsApp requests.
 
-**Status:** V1 runs locally with 55 priced dishes, 75 unique kitchen photos and reviewed WhatsApp requests. The Next.js + TypeScript app and editable JSON are in `web`. GitHub checks cover source changes and the static build; they do not deploy. Dish photos remain labelled examples until exact matches are confirmed. The [Azure publishing plan](docs/deployment-plan.md) starts with the owner's personal learning account, then a later business release at `healthynation.co.in`. Hosting is not configured. Checkout and payments remain deferred.
+**[Open the learning site](https://orange-field-07caac900.4.azurestaticapps.net/)**. No sign-in is required. V1 includes 55 priced dishes, 75 kitchen photos and WhatsApp requests. Dish photos marked as examples are not exact matches. Checkout and payments remain deferred.
+
+The Next.js app and editable menu are in `web`. Passing checks on the release branch publish the static files to the Free Azure learning site. The [business domain](docs/deployment-plan.md) is not connected.
 
 Run the app from `web` with `npm ci` and `npm run dev`, then open `http://localhost:3000`. See the [development guide](docs/development.md) for static-build and preview commands.
 
