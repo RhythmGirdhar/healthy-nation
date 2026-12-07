@@ -41,6 +41,8 @@ Dependency versions are recorded in `web/package.json` and `web/package-lock.jso
 
 Locked package locations use the public npm registry. This keeps personal GitHub checks independent of a company package mirror without changing package versions or local npm settings.
 
+On a managed device, keep the required registry, proxy and certificate settings. Use its permitted package feed or ask IT for access. Do not disable TLS checks or change network controls to fetch packages.
+
 ## Run the application locally
 
 From the repository root in PowerShell:

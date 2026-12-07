@@ -91,7 +91,7 @@ No Azure deployment validation has run. The state must not be changed to `Valida
 | `infra/main.bicep` | Small Static Web App resource definition | Not generated |
 | Environment parameter file | Non-secret, confirmed Azure settings | Not generated |
 | `web/public/staticwebapp.config.json` | Routing, response and cache policy | Not generated |
-| `.github/workflows/checks.yml` | Source checks and retained static build; no upload to Azure | Implemented as source work; remote run still to be checked |
+| `.github/workflows/checks.yml` | Source checks and retained static build; no upload to Azure | Implemented as source work; remote check evidence is recorded in `docs/reviews.md` |
 | Azure upload workflow | Disabled-by-default automatic upload from an approved branch | Not generated; design approval required |
 | Metadata, sitemap and search settings | Use the confirmed public origin and control preview indexing | Not implemented |
 
