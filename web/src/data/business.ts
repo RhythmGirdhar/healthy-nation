@@ -5,14 +5,10 @@ type Business = {
   name: string;
   phoneDisplay: string;
   contact: ContactSettings;
-  founder: {
-    name: string;
-    qualification: string;
-    portrait: { src: string; alt: string } | null;
-  };
+  address: string;
   serviceArea: string | null;
   orderingHours: string | null;
-  social: { instagram: string | null; facebook: string | null };
+  social: { instagram: string | null; google: string; facebook: string | null };
   domains: string[];
 };
 

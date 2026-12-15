@@ -4,7 +4,7 @@ import { getPublicCatalog, validateCatalog } from "@/lib/catalog";
 import { parsePublicCatalog } from "@/lib/catalog-client";
 import { business } from "@/data/business";
 import { EMPTY_DRAFT, getHandoffDecision } from "@/lib/inquiry";
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { kitchenPhotos } from "@/data/kitchen";
 import photoSource from "../../content/photo-source.json";
@@ -19,7 +19,7 @@ describe("business-editable published configuration", () => {
     }
   });
 
-  it("produces a request for an enabled real meal and blocks an example plan", () => {
+  it("produces a WhatsApp draft with the dish and quantity, without a catalog ID", () => {
     const snapshot = getPublicCatalog();
     const meal = snapshot.meals.find((entry) => !entry.isSample && entry.available && entry.price !== null);
     expect(meal, "The supplied menu should contain a real requestable dish").toBeDefined();
@@ -32,27 +32,23 @@ describe("business-editable published configuration", () => {
     const decision = getHandoffDecision(draft, snapshot, business.contact, { fresh: true });
     expect(decision.allowed).toBe(true);
     expect(decision.url).toContain(`https://wa.me/${business.contact.phoneNumber}?text=`);
-    expect(decision.message).toContain(`Name: ${meal.name}`);
-    expect(decision.message).toContain("Quantity: 2");
+    expect(decision.message).toContain(`2 x ${meal.name}`);
+    expect(decision.message).not.toContain(`ID:`);
     expect(decision.message).not.toContain("Sample / preview");
-    const samplePlan = snapshot.plans.find((plan) => plan.isSample);
-    if (samplePlan) {
-      const planDecision = getHandoffDecision({
-        ...draft, purpose: "plan", planId: samplePlan.id,
-      }, snapshot, business.contact, { fresh: true });
-      expect(planDecision.allowed).toBe(false);
-      expect(planDecision.url).toBeNull();
-    }
   });
 
   it("accounts for every supplied photo and ships both local image sizes", () => {
     const ids = new Set(kitchenPhotos.map((photo) => photo.id));
     expect(ids.size).toBe(kitchenPhotos.length);
     expect(photoSource.sourceFiles).toBe(photoSource.files.length);
-    expect(photoSource.uniquePhotos).toBe(ids.size);
-    expect(new Set(photoSource.files.map((file) => file.sha256)).size).toBe(ids.size);
-    expect(new Set(photoSource.files.map((file) => file.photoId || file.duplicateOf))).toEqual(ids);
+    expect(new Set(photoSource.files.map((file) => file.sha256)).size).toBe(photoSource.uniquePhotos);
+    expect(new Set(photoSource.files.filter((file) => !file.withdrawn).map((file) => file.photoId || file.duplicateOf))).toEqual(ids);
     for (const file of photoSource.files) {
+      if (file.withdrawn) {
+        for (const suffix of [".webp", "-480.webp"]) {
+          expect(existsSync(join(process.cwd(), "public", "images", "kitchen", `${file.photoId}${suffix}`))).toBe(false);
+        }
+      }
       if (file.duplicateOf) {
         expect(photoSource.files.find((original) => original.photoId === file.duplicateOf)?.sha256).toBe(file.sha256);
       }

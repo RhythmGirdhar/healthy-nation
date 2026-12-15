@@ -1,12 +1,12 @@
 {
   "isPreview": false,
   "publication": {
-    "publishedAt": "2026-09-21T06:51:48.907Z",
-    "validFrom": "2026-09-21T06:51:48.907Z",
+    "publishedAt": "2026-12-15T05:30:00Z",
+    "validFrom": "2026-12-15T05:30:00Z",
     "validUntil": null
   },
   "weeklyMenu": {
-    "label": "The supplied menu does not include a weekly schedule. Ask the team for the current weekly menu.",
+    "label": "Pick your dishes from the menu and agree on delivery dates with the café.",
     "isSample": true,
     "days": []
   },
@@ -14,12 +14,17 @@
     {
       "id": "sample-menu",
       "question": "Where do these dishes and prices come from?",
-      "answer": "Dish names and prices are taken from the supplied Healthy Nation Online Menu. The team still confirms current availability and the final total. Meal-plan examples are separate previews, not confirmed offers."
+      "answer": "Individual dish prices come from the café menu. Weekly and monthly prices are listed on the meal plans page. The café confirms availability and the final total on WhatsApp."
     },
     {
       "id": "prices",
       "question": "Does the displayed price include delivery and other charges?",
-      "answer": "The displayed amount is the listed menu price in INR. The supplied menu does not specify delivery charges or tax treatment. Confirm any additional charges and the final total with the team before ordering."
+      "answer": "Subscription prices include delivery. If you order individual dishes, delivery charges depend on your area. The café will confirm the final total before you order."
+    },
+    {
+      "id": "portion-packages",
+      "question": "What about the 150 g and 200 g packages?",
+      "answer": "The 150 g package costs ₹6,670. The 200 g package costs ₹7,840. Ask the café what each package includes or tell us how you would like to customise it."
     },
     {
       "id": "ingredients-allergens",
@@ -29,12 +34,12 @@
     {
       "id": "delivery",
       "question": "Where and when is delivery available?",
-      "answer": "Delivery areas, timing, charges and policies have not been supplied. Ask the team to confirm whether your requested date and delivery location can be supported."
+      "answer": "Send your area and preferred date on WhatsApp. The café will confirm whether it can deliver and at what time."
     },
     {
       "id": "inquiries",
       "question": "Does sending an inquiry place an order?",
-      "answer": "No. Choose menu items, review the quantities and listed prices, check the current menu, and open the prepared WhatsApp message. You press Send yourself. The team must confirm availability, delivery, and the final total and accept the order. Example meal plans remain preview-only."
+      "answer": "No. Review your dishes or plan, then open WhatsApp and press Send. Your order is only accepted when the café confirms availability, delivery and the final price."
     }
   ]
 }

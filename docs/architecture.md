@@ -159,7 +159,7 @@ Use session-scoped storage for same-tab refresh/navigation continuity. Revalidat
 
 ### Environment configuration
 
-- Public WhatsApp business number: the owner supplied **+91 81049 60748** (`918104960748` in links), approving general and catering inquiries. This public setting is not a secret and does not enable sample-offer handoff.
+- The public WhatsApp number comes from `web/content/business.json`. The site formats that number for display and links. Setting a number alone does not enable requests for sample offers.
 - Public site origin: set only after the real domain is confirmed; useful for canonical metadata and sitemap URLs.
 - No payment keys, database credentials, CMS tokens, or customer authentication secrets in V1.
 
@@ -250,7 +250,7 @@ These are future changes, not reasons to add a database or payments to the read-
 3. Whether the request-review step is clear enough before opening WhatsApp.
 4. Whether the simple read-only backend and code-edited menu are sufficient for launch.
 
-The owner supplied founder **Shivansh Girdhar**, his **degree in Culinary Sciences**, WhatsApp **+91 81049 60748**, and a menu PDF containing **55 priced dishes**. Unprovided descriptions, ingredients, allergens, portions, and unmapped photographs remain explicitly unknown. The example plans are not promoted to real offers. The requested primary domain is **healthynation.co.in**. Hosting and DNS are planned in the [Azure publishing proposal](deployment-plan.md), not deployed.
+The café supplied 55 individual dish prices, subscription terms and a public WhatsApp number. Ingredients, allergens, unconfirmed portions and exact photo matches remain unknown. The [Azure publishing plan](deployment-plan.md) separates the working learning site from the proposed business domain, **healthynation.co.in**.
 
 ## Work status
 

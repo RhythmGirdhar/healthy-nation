@@ -1,20 +1,17 @@
 {
   "name": "Healthy Nation",
   "contact": {
-    "phoneNumber": "918104960748",
+    "phoneNumber": "919136480813",
     "approved": true,
     "generalInquiriesEnabled": true,
     "offerRequestsEnabled": true
   },
-  "founder": {
-    "name": "Shivansh Girdhar",
-    "qualification": "Degree in Culinary Sciences",
-    "portrait": null
-  },
+  "address": "Shop No. 33, Healthy Nation, Vijay Orovia, Hiranandani Estate",
   "serviceArea": null,
   "orderingHours": null,
   "social": {
     "instagram": "https://www.instagram.com/healthy.nation.in/",
+    "google": "https://share.google/RmHMawGsq3qQbXr6a",
     "facebook": null
   },
   "domains": [

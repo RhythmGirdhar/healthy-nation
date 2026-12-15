@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Leaf, Soup, Sun } from "lucide-react";
 import { getPublicCatalog } from "@/lib/catalog";
@@ -45,20 +44,16 @@ export default function HomePage() {
         <li><span aria-hidden="true">03</span><h3>Confirm with the team</h3><p>Agree availability, delivery, and final price. A message draft is not an order.</p></li>
       </ol>
     </div></section>
-    <section className="container section story-section" aria-labelledby="story-heading">
-      <figure className="story-illustration"><Image src="/images/story-carrots.svg" alt="Original illustration of two carrots with leafy green tops" width={340} height={290} unoptimized /></figure>
-      <div><span className="eyebrow">Meet Shivansh</span><h2 id="story-heading">The cook behind Healthy Nation</h2><p>Shivansh Girdhar took his childhood interest in cooking from Punjab to Bangalore, and then Mumbai.</p><p>He studied Culinary Sciences and trained at Marriott. Healthy Nation is where he is putting that training to work.</p><Link href="/about/" className="text-link">Read his story <span aria-hidden="true">↗</span></Link></div>
-    </section>
     <section className="container section kitchen-teaser" aria-labelledby="kitchen-heading">
       <div className="section-intro"><div><span className="eyebrow">A closer look</span><h2 id="kitchen-heading">From our kitchen.</h2><p>Food photos from Healthy Nation. Exact dish matches are still being confirmed.</p></div><Link href="/kitchen/" className="text-link">See all kitchen photos <span aria-hidden="true">↗</span></Link></div>
       <div className="kitchen-grid">{gallery.map((photo) => <figure key={photo.id} className="kitchen-photo"><MealImage meal={{ name: photo.alt, image: { src: photo.src, alt: photo.alt, kind: "photo", width: photo.width } }} width={photo.width} height={photo.height} sizes="(max-width: 760px) 50vw, 33vw" /><figcaption>{photo.category}</figcaption></figure>)}</div>
     </section>
-    <section className="container"><div className="plan-teaser"><div><span className="eyebrow">Team-managed plans</span><h2>Meal plans for your week</h2><p>Explore example plans, then ask our team about current options. The examples are not available offers. No automatic renewal or recurring billing.</p></div><Link href="/plans/" className="button">Explore example plans <span aria-hidden="true">↗</span></Link></div></section>
+    <section className="container"><div className="plan-teaser"><div><span className="eyebrow">Weekly and monthly</span><h2>Plan your next few meals</h2><p>Choose your dishes from the menu. Delivery is included with every subscription. Ask us about customisations on WhatsApp.</p></div><Link href="/plans/" className="button">Compare meal plans <span aria-hidden="true">↗</span></Link></div></section>
     <section className="container section faq-teaser" aria-labelledby="home-faq-heading">
       <div><span className="eyebrow">Menu, delivery & ingredients</span><h2 id="home-faq-heading">FAQs</h2><Link href="/faq/" className="text-link">Read all FAQs <span aria-hidden="true">↗</span></Link></div>
       <div className="faq-list">
         <details><summary>Is this an available menu?</summary><p>{catalog.isPreview ? "Our current dishes and plans are illustrative samples. Recipes, pricing, portions, and availability need approval." : "Review each meal’s published details. Availability, delivery, and the final price still need to be confirmed with the team."} You can ask our team about the current offering through WhatsApp.</p></details>
-        <details><summary>Where do you deliver?</summary><p>The delivery area, schedule, fees, and ordering windows are awaiting confirmation. Please ask the team before planning a meal request.</p></details>
+        <details><summary>Where do you deliver?</summary><p>Send us your area on WhatsApp to check delivery. Subscription prices include delivery. For individual orders, the charge depends on your area.</p></details>
         <details><summary>Can I check ingredients and allergens?</summary><p>The supplied menu lists dish names and prices, not complete recipes or allergen information. Confirm ingredients, allergens, and cross-contact with the team before ordering.</p></details>
       </div>
     </section>

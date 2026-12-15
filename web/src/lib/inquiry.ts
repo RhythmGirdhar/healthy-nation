@@ -3,7 +3,7 @@ import {
   array, choice, identifier, isCalendarDate, isUtcTimestamp, positiveInteger, record, REVISION, text,
 } from "@/lib/domain-validation";
 import type {
-  ContactSettings, HandoffDecision, InquiryDraft, InquiryPurpose, Meal, MealPlan,
+  ContactSettings, HandoffDecision, InquiryDraft, Meal, MealPlan,
   PublicCatalog, Reconciliation,
 } from "@/lib/types";
 
@@ -93,10 +93,6 @@ export function getLocalCalendarDate(now: Date = new Date()): string {
   ].join("-");
 }
 
-const purposeLabels: Record<InquiryPurpose, string> = {
-  meals: "Meal inquiry", plan: "Meal plan inquiry", catering: "Catering inquiry", general: "General inquiry",
-};
-
 function selectedMeals(draft: InquiryDraft, snapshot: PublicCatalog): { meal: Meal; quantity: number; option: string }[] {
   if (draft.items.length === 0) throw new Error("Choose at least one meal before preparing a meal inquiry");
   return draft.items.map((item) => {
@@ -130,31 +126,34 @@ export function buildInquiryMessage(input: InquiryDraft, snapshot: PublicCatalog
   }
   const sample = (draft.purpose === "meals" || draft.purpose === "plan") &&
     (snapshot.isPreview || meals.some(({ meal }) => meal.isSample) || plan?.isSample);
-  const lines = ["Hello Healthy Nation,", "", `Purpose: ${purposeLabels[draft.purpose]}`];
+  const lines = ["Hi Healthy Nation!", ""];
+  if (draft.purpose === "general" || draft.purpose === "catering") {
+    lines.push(draft.purpose === "general" ? "General inquiry" : "Catering inquiry", "This is an inquiry, not a paid or accepted order.");
+  }
   if (sample) lines.push("Sample / preview catalog request. These are illustrative concepts, not live offers.");
-  lines.push("This is an inquiry, not a paid or accepted order.");
-  meals.forEach(({ meal, quantity, option }, index) => {
-    lines.push("", `Meal ${index + 1}`, `ID: ${meal.id}`, `Name: ${meal.name}`);
-    if (meal.options.length > 1 || option !== "Standard") lines.push(`Option: ${option}`);
-    lines.push(`Quantity: ${quantity}`, `Unit price: ${formatPrice(meal.price)}`);
+  if (meals.length) lines.push("These caught my eye. Are they available?", "");
+  meals.forEach(({ meal, quantity, option }) => {
+    const choice = meal.options.length > 1 || option !== "Standard" ? ` (${option})` : "";
+    const price = meal.price === null ? formatPrice(null) : `${formatPrice(meal.price)} each`;
+    lines.push(`- ${quantity} x ${meal.name}${choice}: ${price}`);
   });
   if (plan) {
-    lines.push("", "Selected plan", `ID: ${plan.id}`, `Name: ${plan.name}`,
-      `Description: ${plan.description}`,
-      `${sample ? "Illustrative schedule" : "Plan schedule"}: ${plan.meals} meals over ${plan.days} days; please confirm.`,
-      `Delivery cadence: ${plan.deliverySchedule}`, `Meal choices: ${plan.choicePolicy}`,
-      `Delivery fees: ${plan.deliveryFees}`, `Inclusions: ${plan.inclusions.join("; ")}`,
-      `Plan price: ${formatPrice(plan.price)}`);
+    lines.push(`I'd like to ask about this plan: ${plan.name}.`,
+      `${plan.meals} meals over ${plan.days} days. Plan price: ${formatPrice(plan.price)}.`,
+      `Delivery: ${plan.deliveryFees}`, `Schedule: ${plan.deliverySchedule}`,
+      `Meal choices: ${plan.choicePolicy}`, `Includes: ${plan.inclusions.join("; ")}`);
   }
-  if (draft.purpose === "general") lines.push("", "I would like to learn about your current menu and how to inquire.");
+  if (draft.purpose === "general") lines.push("", "I'd like to know more about your menu.");
   if (draft.purpose === "catering") {
     lines.push("", "I would like to discuss whether catering is available for my event.");
     if (draft.headcount) lines.push(`Requested headcount: ${draft.headcount}`);
   }
   if (activeDate) lines.push("", `${dateLabel}: ${activeDate} (please confirm)`);
-  lines.push("", "Please confirm availability, delivery areas and charges, the final total, and how to complete this request.");
+  lines.push("", draft.purpose === "plan"
+    ? "Could we agree on the dates, meal choices and final total before I confirm? Thanks!"
+    : "Could you confirm availability, delivery charges for my area and the final total? Thanks!");
   if (sample) lines.push("Preview ingredients, allergens and portions are illustrative and unverified; please confirm actual food information with the team.");
-  else lines.push("Please discuss ingredients, allergens, cross-contact and any requirements with the team before confirming.");
+  else if (meals.length) lines.push("I'd also like to check ingredients, allergens and cross-contact before ordering.");
   return lines.join("\n");
 }
 

@@ -10,7 +10,7 @@ export const CATERING_INQUIRY =
 export const DELIVERY_INQUIRY =
   "Hi Healthy Nation! Before I choose a meal, could you confirm your delivery areas, ordering hours, delivery time, minimum order and delivery charges?";
 export const PLAN_INQUIRY =
-  "Hi Healthy Nation! I'd like to ask about your current meal-plan options, prices, meal counts, delivery schedule and terms. I am not requesting an example plan.";
+  "Hi Healthy Nation! I'd like to customise a meal plan. Could you help me choose a package and arrange delivery?";
 
 export function WhatsAppLink({
   children = "Chat on WhatsApp",

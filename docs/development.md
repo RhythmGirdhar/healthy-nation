@@ -6,7 +6,7 @@
 
 The Next.js + TypeScript storefront runs locally as a static export with validated editable JSON and browser-side request drafts. The current design view displays this same app; the original sample concept is kept for historical review.
 
-The founder story and public WhatsApp number are confirmed. The owner wants no founder portrait. The supplied PDF provides 55 dishes and INR prices. Real meal requests are enabled; example plans remain blocked. All 75 unique supplied food photos appear in the kitchen gallery. Dish examples are labelled pending exact matches. Ingredients, allergens, portions and service coverage still need confirmation.
+The supplied PDF provides 55 dishes and INR prices. Customers can request individual dishes or the café's weekly and monthly plans. The gallery shows 74 photos; the café withdrew the isotonic drink. Dish examples are labelled pending exact matches. Ingredients, allergens, portions and service coverage still need confirmation.
 
 The [customer review record](customer-reviews.md) lists the implemented changes and remaining decisions.
 
@@ -88,7 +88,7 @@ Run this from `web` only if `.env.local` does not already exist; do not overwrit
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Confirmed public origin for eventual site metadata. Leave blank during initial local work. |
 
-The owner-approved public number (`918104960748`), founder details, and inquiry permissions are maintained in `content/business.json`, not a secret environment variable. The display format is derived by the TypeScript loader. A configured number must not bypass the preview/live gates. Do not assume that `healthynation.in` belongs to this business.
+The approved public number (`919136480813`), café address, social links and inquiry permissions are in `content/business.json`. The display format comes from that same number. A configured number must not bypass the checks for sample offers.
 
 Never commit `.env.local`, credentials, or private customer information. The environment example is intentionally empty.
 

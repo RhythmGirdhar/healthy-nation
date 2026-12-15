@@ -21,9 +21,9 @@ Exact UI color tokens, typography, and any alternate logo formats remain design 
 
 ## Confirmed founder and contact
 
-The founder is **Shivansh Girdhar**, who holds a **degree in Culinary Sciences**. The owner supplied his Punjab, Bangalore and Mumbai background, childhood interest in cooking, Marriott training and healthy-food training. Research into nutrition as people age is future work, not a current specialist service. The About page stays text-only at the owner's request.
+The About page describes the café's love of cooking. Do not include a founder biography, portrait or hotel names.
 
-The owner supplied **+91 81049 60748** for WhatsApp contact and **Healthy Nation Online Menu.pdf**, containing 55 priced dishes. General, catering, and real-menu meal requests link to that number after review; example meal plans remain local previews. The team still confirms availability, delivery, and the final total.
+The café supplied **+91 91364 80813** for WhatsApp and a PDF with 55 priced dishes. Customers can ask about individual meals, weekly or monthly plans, and catering. The team confirms availability, delivery and the final total.
 
 ## Mission and business goals
 
@@ -60,7 +60,7 @@ V1 does not require customer accounts, an online checkout, automated recurring c
 | --- | --- |
 | **Home** | Introduce the mission, show real food photography, explain the value proposition, highlight meals and plans, and make the next action obvious. |
 | **About us** | Explain the business, values, approach to food, and commitment to affordable everyday nutrition. |
-| **Kitchen photos** | Show all 75 unique supplied photos, with numbered references for founder review. A photo in this gallery is not a claim that a dish is currently available. |
+| **Kitchen photos** | Show approved photos without file numbers. Keep the numbers in the internal source register. A photo does not promise that a dish is available. |
 | **Menu** | Show individual meal cards with photos, descriptions, prices, portions, availability, and relevant dietary information. |
 | **Meal details** | Give each meal a stable identity and shareable detail page with ingredients, allergens, customization options, and verified nutrition information where available. |
 | **Menu search** | Search dishes by name or description and filter using supported dietary or meal categories. A small menu does not need a dedicated search service. |
@@ -70,7 +70,7 @@ V1 does not require customer accounts, an online checkout, automated recurring c
 | **Customization** | Let customers choose supported options and request a conversation about requirements that need staff review. |
 | **Corporate catering** | Explain the offering and provide a dedicated WhatsApp inquiry for the event date, approximate headcount, and service needs. Catering is quoted and confirmed separately. |
 | **FAQs and policies** | Answer questions about delivery, ordering deadlines, ingredients, allergens, meal plans, cancellations, and refunds using original content based on actual business policies. |
-| **Contact and footer** | Keep contact information prominent, with WhatsApp as the primary action and Instagram and Facebook as secondary links. |
+| **Contact and footer** | Show the café address, WhatsApp contact, Instagram profile and an invitation to review the café on Google. |
 
 ### Meal plans and customization
 
@@ -97,16 +97,12 @@ The core journey is:
 Example message structure:
 
 ```text
-Hi Healthy Nation! I would like to request an order.
+Hi Healthy Nation! These caught my eye. Are they available?
 
-Meal: <meal name and ID>
-Quantity: <quantity>
-Selected options: <supported options>
-Displayed unit price: <price and currency>
+- <quantity> x <meal name> (<selected option>): <listed unit price> each
 Requested delivery date: <date, if applicable>
 
-Please confirm availability, delivery charges, the final total,
-and how to complete my order.
+Could you confirm availability, delivery charges for my area and the final total? Thanks!
 ```
 
 Repeat the meal section for multiple selections. Plan inquiries should include the plan name and requested start date instead; general inquiries do not need meal fields.

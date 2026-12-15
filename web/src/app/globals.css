@@ -173,7 +173,7 @@ main { min-height: 45vh; }
 .footer-nav > div { display: flex; flex-direction: column; align-items: start; gap: 3px; min-width: 0; }
 .footer-nav h2 { font: 650 13px var(--sans); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 12px; }
 .footer-nav a { font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; }
-.footer-nav span { font-size: 14px; color: var(--muted); padding-top: 11px; }
+.footer-nav address { font-size: 14px; font-style: normal; color: var(--muted); }
 .footer-bottom { margin-top: 27px; padding-top: 21px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 25px; font-size: 13px; color: var(--muted); }
 .contact-disclosure { font-size: 13px; line-height: 1.7; color: var(--muted); margin-top: 22px; max-width: 950px; }
 .page-intro { padding-block: 53px 35px; }
@@ -226,13 +226,13 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #9a392b;
 .ingredient-section h2 { font-size: 30px; margin-block: 8px 15px; }
 .ingredient-section ul { padding-left: 20px; font-size: 16px; color: var(--muted); }
 .ingredient-section .notice { margin-top: 21px; }
-.plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .plan-card { background: var(--paper); border: 1px solid #c5d2be; border-radius: 12px; padding: 29px 26px; display: flex; flex-direction: column; min-width: 0; }
 .plan-number { font: 38px var(--serif); color: #5b7850; margin-bottom: 25px; }
 .plan-card h2 { font-size: 36px; margin-top: 12px; }
 .plan-card > p { font-size: 16px; color: var(--muted); margin-top: 18px; }
 .plan-card .plan-count { font-size: 14px; font-weight: 600; color: var(--forest); }
-.plan-card .plan-price { font-family: var(--serif); font-size: 26px; color: var(--forest); border-top: 1px solid var(--line); padding-top: 22px; line-height: 1.25; }
+.plan-card .plan-price { font-family: var(--serif); font-size: 26px; color: var(--forest); border-top: 1px solid var(--line); padding-block: 22px; line-height: 1.25; }
 .plan-card ul { padding-left: 19px; font-size: 14px; line-height: 1.8; margin-block: 21px; }
 .plan-card ul, .ingredient-section ul, .catalog-issues ul { list-style: disc; }
 .plan-card li + li { margin-top: 8px; }

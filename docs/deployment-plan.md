@@ -30,6 +30,8 @@ Keep the learning setup small. There is no need to spend the full allowance. The
 
 The owner selected Azure and requested `healthynation.co.in`. Domain control and the DNS provider still need verification. Leave `thehealthynation.in` unchanged unless a later decision approves its use.
 
+On 2026-12-14 (Pacific time), both the local DNS resolver and Google Public DNS returned `NXDOMAIN` for `healthynation.co.in` when asked for its name servers. This does not establish who owns it. Verify the exact spelling and active name servers in the owner's registrar account before preparing website records. Do not change mail records or point the business name at the learning site.
+
 The current application already has:
 
 - Static export, trailing-slash routes and local images in `web/next.config.ts`.

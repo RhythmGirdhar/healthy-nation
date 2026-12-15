@@ -151,7 +151,7 @@ describe("untrusted inquiry draft parsing", () => {
   it("preserves a removed plan ID for correction only when that purpose is active", () => {
     expect(parseDraft(draft({ planId: "removed-plan" })).planId).toBe("removed-plan");
     expect(() => buildInquiryMessage(draft({ planId: "removed-plan", purpose: "plan" }))).toThrow(/Unknown plan ID/);
-    expect(buildInquiryMessage(draft({ planId: "removed-plan" }))).toContain("Meal inquiry");
+    expect(buildInquiryMessage(draft({ planId: "removed-plan" }))).toContain("Are they available?");
   });
 
   it("requires a supported option for that particular meal", () => {
@@ -224,11 +224,11 @@ describe("inquiry message generation", () => {
   it("omits a lone Standard option but retains a meaningful sole option", () => {
     const snapshot = structuredClone(catalog);
     snapshot.meals[0].options = ["Standard"];
-    expect(buildInquiryMessage(draft(), snapshot)).not.toContain("Option:");
+    expect(buildInquiryMessage(draft(), snapshot)).not.toContain("Standard");
     snapshot.meals[0].options = ["Dressing on the side"];
     const input = draft();
     input.items[0].option = "Dressing on the side";
-    expect(buildInquiryMessage(input, snapshot)).toContain("Option: Dressing on the side");
+    expect(buildInquiryMessage(input, snapshot)).toContain("(Dressing on the side)");
   });
 
   it("includes each meal selection unambiguously without implying order acceptance", () => {
@@ -239,21 +239,15 @@ describe("inquiry message generation", () => {
       option: "Toppings on the side",
     });
     const message = buildInquiryMessage(input);
-    expect(message).toContain("Hello Healthy Nation,");
-    expect(message).toContain("Purpose: Meal inquiry");
+    expect(message).toContain("Are they available?");
     expect(message).toContain("Sample / preview catalog request");
-    expect(message).toContain("not a paid or accepted order");
-    expect(message).toContain(
-      "Meal 1\nID: harissa-chicken-bowl\nName: Harissa chicken bowl\nOption: Standard\nQuantity: 2",
-    );
-    expect(message).toContain(
-      "Meal 2\nID: oats-berry-pot\nName: Oats & berry pot\nOption: Toppings on the side\nQuantity: 1",
-    );
-    expect(message.match(/Unit price: Price to be confirmed/g)).toHaveLength(2);
+    expect(message).not.toMatch(/ID:|harissa-chicken-bowl|oats-berry-pot/);
+    expect(message).toContain("2 x Harissa chicken bowl (Standard)");
+    expect(message).toContain("1 x Oats & berry pot (Toppings on the side)");
+    expect(message.match(/Price to be confirmed/g)).toHaveLength(2);
     expect(message).toContain("availability");
-    expect(message).toContain("delivery areas and charges");
+    expect(message).toContain("delivery charges for my area");
     expect(message).toContain("final total");
-    expect(message).toContain("how to complete");
     expect(message).toContain("illustrative and unverified");
   });
 
@@ -275,9 +269,8 @@ describe("inquiry message generation", () => {
     const message = buildInquiryMessage(
       draft({ purpose: "plan", planId: "sample-weekday" }),
     );
-    expect(message).toContain("Purpose: Meal plan inquiry");
-    expect(message).toContain("ID: sample-weekday");
-    expect(message).toContain("Name: The weekday rhythm");
+    expect(message).not.toMatch(/ID:|sample-weekday/);
+    expect(message).toContain("The weekday rhythm");
     expect(message).toContain("5 meals over 5 days");
     expect(message).toContain("Plan price: Price to be confirmed");
     expect(message).not.toContain("harissa-chicken-bowl");
@@ -295,7 +288,7 @@ describe("inquiry message generation", () => {
     "allows %s without any meal or plan selections",
     (purpose) => {
       expect(buildInquiryMessage(draft({ purpose, items: [] }))).toContain(
-        `Purpose: ${purpose === "catering" ? "Catering" : "General"} inquiry`,
+        purpose === "catering" ? "catering" : "your menu",
       );
     },
   );
@@ -365,9 +358,9 @@ describe("inquiry message generation", () => {
       expect(() => buildInquiryMessage(draft())).toThrow(
         /Harissa chicken bowl.*currently marked unavailable/,
       );
-      expect(buildInquiryMessage(draft({ purpose: "general" }))).toContain("General inquiry");
+      expect(buildInquiryMessage(draft({ purpose: "general" }))).toContain("your menu");
       expect(buildInquiryMessage(draft({ purpose: "plan", planId: "sample-weekday" }))).toContain(
-        "Selected plan",
+        "The weekday rhythm",
       );
     } finally {
       meal.available = wasAvailable;
@@ -457,7 +450,7 @@ describe("WhatsApp configuration and URL encoding", () => {
       });
       const message = buildInquiryMessage(input, catalog, NOW);
       expect(message).toContain("Requested start date: 2030-01-16");
-      for (const label of ["Description:", "Delivery cadence:", "Meal choices:", "Delivery fees:", "Inclusions:"]) {
+      for (const label of ["Schedule:", "Meal choices:", "Delivery:", "Includes:"]) {
         expect(message).toContain(label);
       }
       for (const forbidden of ["Requested date:", "2000", "headcount", "Quantity:", "removed-meal"]) {
@@ -475,7 +468,7 @@ describe("WhatsApp configuration and URL encoding", () => {
       const message = buildInquiryMessage(draft(), liveCatalog(), NOW);
       expect(message).not.toContain("illustrative and unverified");
       expect(message).not.toMatch(/(?:guaranteed|verified recipes)/i);
-      expect(message).toContain("Please discuss ingredients, allergens, cross-contact");
+      expect(message).toContain("check ingredients, allergens and cross-contact before ordering");
     });
   });
 

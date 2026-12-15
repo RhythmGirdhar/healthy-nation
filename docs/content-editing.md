@@ -7,23 +7,17 @@
 The owner supplied the following facts:
 
 - Brand: **Healthy Nation**, with the supplied green-and-white logo.
-- Founder: **Shivansh Girdhar**.
-- Education: **Degree in Culinary Sciences**.
-- Founder story: Punjab to Bangalore to Mumbai, a childhood interest in cooking, Marriott training and further training in healthy food.
-- Direction: affordable nutritious food, food quality and safe preparation. Research into changing nutritional needs with age is future work, not a current specialist service.
-- Public WhatsApp contact: **+91 81049 60748**.
+- Address: **Shop No. 33, Healthy Nation, Vijay Orovia, Hiranandani Estate**.
+- Public WhatsApp contact: **+91 91364 80813**.
+- Instagram: **@healthy.nation.in**. Use the supplied Google listing for customer reviews.
 
-These live in [`web/content/business.json`](../web/content/business.json), loaded by the TypeScript business module. Edit `contact.phoneNumber` to change the WhatsApp number; use the digits-only form with country code (`918104960748`). The display format is derived from that one value so it does not drift from the link. This is an owner-approved public contact setting, not a secret or proof of technical account ownership.
+These live in [`web/content/business.json`](../web/content/business.json). Edit `contact.phoneNumber` to change the WhatsApp number; use international digits only (`919136480813`). The display number and WhatsApp links use that same value.
 
-Do not add a university, graduation year, awards, Marriott location or employment, nutrition credentials, endorsements or quotes that have not been supplied.
-
-## Founder photograph
-
-The owner does not want a founder portrait. Keep the About page text-only. Do not treat a missing photo as a launch blocker or substitute a stock portrait. The reserved `founder.portrait` field stays `null` and is not rendered.
+Keep the About page about the café and its love of cooking. Do not name the founder, restaurants or hotels, or add a founder portrait.
 
 Keep the original supplied logo under `assets/brand`. Web derivatives are separate assets.
 
-## Meals and sample plans
+## Meals and subscriptions
 
 Edit [meals.json](../web/content/meals.json) for dishes, [plans.json](../web/content/plans.json) for meal plans, and [catalog.json](../web/content/catalog.json) for the weekly menu, FAQs, preview status, and publication metadata. The TypeScript catalog module loads and validates these files.
 
@@ -31,13 +25,15 @@ The current menu contains **55 dishes imported from Healthy Nation Online Menu.p
 
 The PDF did not provide full recipes, allergens, portions, a weekly schedule, or meal plans. Those facts have not been invented. Empty ingredient/allergen lists mean **unknown**, never allergen-free; `image: null` shows a photo placeholder instead of an unrelated demonstration image. Categories are editable text. Diet labels follow the PDF's Veg/Non Veg headings; unlabeled sides and smoothies use `Not specified`.
 
-The example meal plans remain `isSample: true` with `price: null`, so they cannot be sent as live offers even though the actual dishes can. Sample and real entries can coexist; eligibility is checked for the selected items, not inferred from the phone number alone.
+The café supplied six weekly meals at ₹250 each (₹1,500). The monthly prices for one, two or three meals a day over 26 days are ₹5,500, ₹11,000 and ₹16,500. Each subscription includes delivery and a choice from the full menu. Individual orders have area-based delivery charges. Do not use the weekly per-meal rate to change individual dish prices.
+
+The `portion-packages` FAQ gives the supplied 150 g and 200 g package prices. Do not say what the weight refers to or how many days these prices cover until the café confirms those details. These packages have a general inquiry link, not a selectable plan.
 
 Domain names reported by the owner are recorded in `business.json`: **thehealthynation.in** and **healthynation.co.in**. The requested primary domain is **healthynation.co.in**. DNS has not been connected by this work.
 
 ## Supplied kitchen photos
 
-All 76 supplied files were inspected. The gallery uses 75 unique photos; one source is an exact duplicate. Optimized 960px and 480px WebP files are under `web/public/images/kitchen`. The originals have not been changed.
+Of 76 supplied files, one is a duplicate. The café withdrew the isotonic drink (`kitchen-041`), leaving 74 public photos. Keep both sizes of a withdrawn photo out of `web/public/images/kitchen`. Do not change the originals.
 
 - [`kitchen-photos.json`](../web/content/kitchen-photos.json) controls the gallery, category and alternative text.
 - [`photo-source.json`](../web/content/photo-source.json) records source filenames, hashes, the duplicate and current dish examples. It is an audit, not a second menu.
@@ -48,7 +44,7 @@ Fifty-two dishes use category-matched examples. French Fries, Peri Peri French F
 
 To confirm or replace an example:
 
-1. Ask the founder to match the gallery's Photo number to a real dish. Confirm the ingredients and portion separately.
+1. Use the internal filename to match a photo to a real dish with the café. Do not show file numbers in gallery captions. Confirm the ingredients and portion separately.
 2. Set that dish's `image.src` and accurate `image.alt` in `meals.json`. Use `kind: "photo"` only for a confirmed exact match. Keep uncertain matches as `example-photo` or `null`.
 3. If adding a new image, prepare both optimized sizes and strip private metadata. Keep filenames, gallery entries and the source register consistent.
 4. Run checks and inspect the card/detail crop at desktop and phone widths before publishing.
@@ -65,7 +61,7 @@ Before enabling meal or plan handoff:
 6. Enable `business.contact.offerRequestsEnabled` only after the live catalog and business operation are ready. General-inquiry permission is separate.
 7. Validate the content and application, inspect the preview, and publish pages, catalog snapshot, assets, and configuration together.
 
-Do not flip sample flags merely to make a button clickable. The PDF dishes are enabled for WhatsApp **requests**, not automatically accepted orders. Example plans remain gated. Every request still needs team confirmation.
+Do not flip sample flags merely to make a button clickable. Customers can request published dishes or priced subscriptions. Every request still needs team confirmation.
 
 ## Menu changes and existing drafts
 
@@ -77,8 +73,6 @@ Correct urgent unavailability through the same validated publishing process. A r
 
 ## Domain and social profiles
 
-Service coverage, operating hours, and Facebook remain unconfirmed. The Instagram handle `@healthy.nation.in` is printed in the supplied menu and is linked in the footer. Azure hosting at **healthynation.co.in** is planned; account eligibility and hosting/DNS configuration remain open.
+Service coverage, operating hours and Facebook remain unconfirmed. The footer links to Instagram and the café's Google listing. The Azure learning site and `healthynation.co.in` are separate; see the [domain plan](deployment-plan.md).
 
-Hosting and DNS are a later step. Editing these files does not deploy the website.
-
-For now, the founder can edit this repository from their agent app with their own GitHub access. Review the change before merging. The [publishing proposal](deployment-plan.md#changes-from-the-founders-agent-app) explains the planned automated release path. The separate [future content-editor proposal](future-content-admin.md) covers eventual form-based editing and photo uploads.
+The owner maintains the repository. Passing checks on the release branch publish the checked files to the learning site. They do not change DNS.

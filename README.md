@@ -4,7 +4,7 @@
 
 A food website for finding meals, exploring meal-plan options and preparing WhatsApp requests.
 
-**[Open the learning site](https://orange-field-07caac900.4.azurestaticapps.net/)**. No sign-in is required. V1 includes 55 priced dishes, 75 kitchen photos and WhatsApp requests. Dish photos marked as examples are not exact matches. Checkout and payments remain deferred.
+**[Open the learning site](https://orange-field-07caac900.4.azurestaticapps.net/)**. No sign-in is required. Browse 55 dishes, compare weekly and monthly meal plans, or view 74 kitchen photos. Customers send requests on WhatsApp. Photos marked as examples are not exact dish matches. The site does not take payments.
 
 The Next.js app and editable menu are in `web`. Passing checks on the release branch publish the static files to the Free Azure learning site. The [business domain](docs/deployment-plan.md) is not connected.
 

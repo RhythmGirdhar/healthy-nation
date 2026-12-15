@@ -247,6 +247,7 @@
       "source": "PHOTO-2025-02-27-19-08-22.jpg",
       "sha256": "d1cd99b3cd6754743185cd2caab8a9efb858082f45fd2520b4ddb12eec17c1ea",
       "photoId": "kitchen-041",
+      "withdrawn": true,
       "category": "Drinks"
     },
     {

@@ -23,14 +23,16 @@ const test = base.extend<{ observePage: void }>({
   }, { auto: true }],
 });
 
-test("About page tells the founder story without a portrait and has working contact links", async ({ page }) => {
+test("the café has a public address, contact and review links without a founder profile", async ({ page }) => {
   await page.goto("/about/");
-  await expect(page.getByRole("heading", { name: "Shivansh Girdhar", exact: true })).toBeVisible();
-  await expect(page.getByText("Degree in Culinary Sciences", { exact: true })).toBeVisible();
   const main = page.getByRole("main");
   await expect(main.getByRole("img")).toHaveCount(0);
-  await expect(main).toContainText("Punjab to Bangalore, and then Mumbai");
-  await expect(main).toContainText(/trained at Marriott/);
+  await expect(main).toContainText("love of cooking");
+  await expect(main).not.toContainText(/Shivansh|Marriott|the cook behind/i);
+  await expect(main.locator("address")).toHaveText(businessContent.address);
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByRole("link", { name: /Instagram/ })).toHaveAttribute("href", businessContent.social.instagram);
+  await expect(footer.getByRole("link", { name: /Google review/ })).toHaveAttribute("href", businessContent.social.google);
   await expect(main.locator('a[href^="tel:"]')).toHaveCount(0);
   const contactLink = main.getByRole("link", { name: "Chat with the team", exact: true });
   const url = new URL((await contactLink.getAttribute("href"))!);
@@ -132,10 +134,9 @@ test("a real meal request opens a correctly addressed WhatsApp draft with quanti
   expect(url.origin).toBe("https://wa.me");
   expect(url.pathname).toBe(`/${businessContent.contact.phoneNumber}`);
   expect(message).toBe(await dialog.getByLabel("Your message draft").textContent());
-  expect(message).toContain(`Name: ${meal.name}`);
-  expect(message).toContain("Quantity: 2");
-  expect(message).not.toContain("Option: Standard");
-  expect(message).toContain(`Unit price: ${formatPrice(meal.price)}`);
+  expect(message).toContain(`2 x ${meal.name}`);
+  expect(message).not.toMatch(/ID:|\(Standard\)/);
+  expect(message).toContain(`${formatPrice(meal.price)} each`);
   expect(message).not.toContain("Sample / preview");
   await page.getByRole("button", { name: "Close message preview", exact: true }).click();
   await page.reload();
@@ -160,14 +161,21 @@ test("menu categories come from JSON and unprovided food facts are explicit", as
   await expect(page.getByRole("main")).toContainText("does not mean the dish is allergen-free");
 });
 
-test("sample meal plans remain local-only despite the live menu and configured phone", async ({ page }) => {
+test("a customer can discuss a priced subscription with delivery included", async ({ page }) => {
   await page.goto("/plans/");
-  await page.getByRole("button", { name: "Explore this sample plan" }).first().click();
+  const card = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Monthly plan: two meals a day" }) });
+  await expect(card).toContainText(formatPrice(11000));
+  await card.getByRole("button", { name: "Discuss this plan" }).click();
   await expect(page).toHaveURL(/\/request\/$/);
   await page.getByRole("button", { name: "Preview message" }).click();
   const dialog = page.getByRole("dialog", { name: "Review your message" });
-  await expect(dialog.getByRole("link", { name: "Open WhatsApp" })).toHaveCount(0);
-  await expect(dialog).toContainText(/sample|preview/i);
+  const url = new URL((await dialog.getByRole("link", { name: "Open WhatsApp" }).getAttribute("href"))!);
+  expect(url.pathname).toBe(`/${businessContent.contact.phoneNumber}`);
+  const message = url.searchParams.get("text");
+  expect(message).toContain("52 meals over 26 days");
+  expect(message).toContain(formatPrice(11000));
+  expect(message).toMatch(/delivery: included/i);
+  expect(message).not.toMatch(/ID:|monthly-two-a-day|Sample/);
 });
 
 test("the main pages, logo and supporting content do not overflow", async ({ page }) => {
@@ -377,9 +385,12 @@ test("keyboard focus clears the fixed bars at narrow widths", async ({ page, req
   }
 });
 
-test("the kitchen gallery includes every unique source and example images stay labelled", async ({ page, request }) => {
+test("the kitchen gallery hides file numbers and withdrawn photos; dish examples stay labelled", async ({ page, request }) => {
   await page.goto("/kitchen/");
   await expect(page.locator(".kitchen-photo")).toHaveCount(kitchenPhotos.length);
+  await expect(page.locator("figcaption").filter({ hasText: /Photo \d+/i })).toHaveCount(0);
+  await expect(page.locator('img[src*="kitchen-041"]')).toHaveCount(0);
+  expect((await request.get("/images/kitchen/kitchen-041.webp")).status()).toBe(404);
   const category = kitchenPhotos[0].category;
   await page.getByRole("link", { name: category, exact: true }).click();
   await expect(page.getByRole("heading", { name: category, exact: true })).toBeInViewport();

@@ -165,10 +165,10 @@ export function RequestReview() {
         <dl className="summary-list">
           <div><dt>Active inquiry</dt><dd>{{ meals: "Individual meals", plan: "One meal plan", general: "General question", catering: "Team catering" }[draft.purpose]}</dd></div>
           {offer && <div><dt>{draft.purpose === "plan" ? "Plan price" : "Meal subtotal"}</dt><dd>{empty ? "Nothing selected" : draft.purpose === "plan" ? formatPrice(plan?.price ?? null) : formatPrice(subtotal)}</dd></div>}
-          <div><dt>Delivery & other fees</dt><dd>To be confirmed</dd></div>
+          <div><dt>Delivery</dt><dd>{draft.purpose === "plan" && plan ? plan.deliveryFees : draft.purpose === "meals" ? "Charges depend on your area" : "To be confirmed"}</dd></div>
           <div><dt>Final total</dt><dd>Not quoted</dd></div>
         </dl>
-        <p className="small-note">Check your selection, then preview the message. The team confirms availability, delivery fees and the final total before accepting an order.</p>
+        <p className="small-note">Check your selection, then preview the message. The café confirms availability, delivery details and the final total before accepting an order.</p>
         {validationError && <p className="form-error" role="alert">{validationError}</p>}
         <MessagePreview message={message} decision={decision} />
         {offer && !empty && <div className="catalog-check">
