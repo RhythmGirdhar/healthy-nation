@@ -24,7 +24,7 @@ This folder is the home for project requirements, architecture, design, reviews,
 | --- | --- |
 | Brand | Confirmed: **Healthy Nation**, supplied green-and-white logo. |
 | Café and contact | The About page describes the kitchen without naming a founder or hotel. The café supplied its address, WhatsApp **+91 91364 80813**, Instagram and Google review link. |
-| Menu and photos | 55 priced dishes from the supplied PDF and four subscription choices from the café. The kitchen gallery shows 74 photos without numbers. Fifty-two dishes use labelled example photos. |
+| Menu and photos | 55 priced dishes from the supplied PDF and four subscription choices from the café. The kitchen gallery shows 74 photos without numbers. Fifty-two dishes show visually matched kitchen photos. |
 | Application stack | Confirmed: Next.js and TypeScript in one project. |
 | Content management | Confirmed: editable content files first; CMS/admin later. |
 | V1 transaction model | Confirmed: WhatsApp inquiry/request and manual team confirmation, not website checkout. |

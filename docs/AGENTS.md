@@ -44,7 +44,7 @@ V1 uses one Next.js App Router + TypeScript project with build-validated editabl
 - Surface loading, invalid content, missing configuration, storage failure, unavailable selections, and network/clipboard errors with actionable messages.
 - Follow the architecture's accessibility and performance acceptance criteria. Use semantic controls, visible focus, accessible names, honest status messages, and reduced-motion support.
 - Keep food illustrations and sample offers labeled until replaced by approved content. Do not use fake reviews, popularity rankings, prices, or customer counts.
-- Supplied food photos may be shown as labelled examples. Do not change `example-photo` to `photo` for a dish until the founder confirms that exact match. Keep the source register accurate.
+- Keep `example-photo` in `meals.json` and `photo-source.json` for internal tracking until the café confirms an exact match, without displaying an "Example photo" overlay on public dish cards or detail captions.
 - Keep review requirements separate for meals and plans, including inactive selections and saved drafts. Each inquiry has its own date.
 - Add focused tests for behavior changes. Distinguish what was actually exercised from what remains a proposed test or launch target.
 

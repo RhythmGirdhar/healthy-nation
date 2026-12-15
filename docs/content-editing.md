@@ -37,7 +37,7 @@ Of 76 supplied files, one is a duplicate. The café withdrew the isotonic drink 
 
 - [`kitchen-photos.json`](../web/content/kitchen-photos.json) controls the gallery, category and alternative text.
 - [`photo-source.json`](../web/content/photo-source.json) records source filenames, hashes, the duplicate and current dish examples. It is an audit, not a second menu.
-- `image.kind` accepts `illustration`, `example-photo` or `photo`. Example photos have a visible label and an alternative-text disclosure. `image: null` remains valid.
+- `image.kind` accepts `illustration`, `example-photo` or `photo`. Public dish photos do not display an "Example photo" overlay; `illustration` keeps its visible label, and `image: null` remains valid.
 - Kitchen images record their actual pixel width as `image.width`. The smaller variant has half that width. Portrait photos are 640px/320px wide, not 960px/480px. Keep this value accurate so the browser selects the right file.
 
 Fifty-two dishes use category-matched examples. French Fries, Peri Peri French Fries and Strawberry Smoothie have no suitable confirmed photo. Pasta and other gallery photos do not add dishes to the menu.

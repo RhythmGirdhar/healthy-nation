@@ -390,7 +390,7 @@ test("keyboard focus clears the fixed bars at narrow widths", async ({ page, req
   }
 });
 
-test("the kitchen gallery hides file numbers and withdrawn photos; dish examples stay labelled", async ({ page, request }) => {
+test("the kitchen gallery hides file numbers and withdrawn photos; dish photos omit example badges", async ({ page, request }) => {
   await page.goto("/kitchen/");
   await expect(page.locator(".kitchen-photo")).toHaveCount(kitchenPhotos.length);
   await expect(page.locator("figcaption").filter({ hasText: /Photo \d+/i })).toHaveCount(0);
@@ -399,11 +399,15 @@ test("the kitchen gallery hides file numbers and withdrawn photos; dish examples
   const category = kitchenPhotos[0].category;
   await page.getByRole("link", { name: category, exact: true }).click();
   await expect(page.getByRole("heading", { name: category, exact: true })).toBeInViewport();
+  await page.goto("/menu/");
+  await expect(page.locator(".image-label")).toHaveCount(0);
+  await expect(page.getByRole("main")).not.toContainText(/example photo/i);
   const catalog = parsePublicCatalog(await (await request.get("/catalog.json")).json());
   const meal = catalog.meals.find((entry) => entry.image?.kind === "example-photo")!;
   await page.goto(`/menu/${meal.slug}/`);
-  await expect(page.locator(".detail-figure figcaption")).toContainText(/example|not.*confirmed/i);
+  await expect(page.locator(".detail-figure figcaption")).toHaveText(meal.image!.alt);
+  await expect(page.locator(".detail-figure figcaption")).not.toContainText(/example photo/i);
   const image = page.locator(".detail-figure img");
-  await expect(image).toHaveAttribute("alt", /example/i);
+  await expect(image).toHaveAttribute("alt", meal.image!.alt);
   expect(await image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
 });

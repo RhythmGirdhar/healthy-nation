@@ -153,7 +153,6 @@ export function buildInquiryMessage(input: InquiryDraft, snapshot: PublicCatalog
     ? "Could we agree on the dates, meal choices and final total before I confirm? Thanks!"
     : "Could you confirm availability, delivery charges for my area and the final total? Thanks!");
   if (sample) lines.push("Preview ingredients, allergens and portions are illustrative and unverified; please confirm actual food information with the team.");
-  else if (meals.length) lines.push("I'd also like to check ingredients, allergens and cross-contact before ordering.");
   return lines.join("\n");
 }
 

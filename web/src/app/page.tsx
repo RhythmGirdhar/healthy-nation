@@ -9,7 +9,7 @@ import { kitchenPhotos } from "@/data/kitchen";
 export default function HomePage() {
   const catalog = getPublicCatalog();
   const featured = catalog.meals.filter((meal) => meal.featured).slice(0, 3);
-  const hero = kitchenPhotos.find((photo) => photo.category === "Bowls" && !featured.some((meal) => meal.image?.src === photo.src)) || kitchenPhotos[0];
+  const hero = kitchenPhotos.find((photo) => photo.id === "kitchen-036") || kitchenPhotos.find((photo) => photo.category === "Bowls" && !featured.some((meal) => meal.image?.src === photo.src)) || kitchenPhotos[0];
   const gallery = ["Salads", "Wraps", "Meals"].map((category) => kitchenPhotos.find((photo) => photo.category === category)).filter((photo) => photo !== undefined);
   return <>
     <section className="container hero">

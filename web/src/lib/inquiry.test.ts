@@ -464,11 +464,11 @@ describe("WhatsApp configuration and URL encoding", () => {
       expect(message).not.toContain("removed-plan");
     });
 
-    it("does not make verified-recipe claims for live offers", () => {
+    it("ends cleanly after Thanks without extra allergen boilerplate for live offers", () => {
       const message = buildInquiryMessage(draft(), liveCatalog(), NOW);
       expect(message).not.toContain("illustrative and unverified");
-      expect(message).not.toMatch(/(?:guaranteed|verified recipes)/i);
-      expect(message).toContain("check ingredients, allergens and cross-contact before ordering");
+      expect(message).not.toMatch(/(?:guaranteed|verified recipes|allergens|cross-contact)/i);
+      expect(message.trimEnd().endsWith("Thanks!")).toBe(true);
     });
   });
 
