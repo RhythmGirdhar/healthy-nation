@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getPublicCatalog, getMeal } from "@/lib/catalog";
 import { formatPrice } from "@/lib/format";
+import { MealDetailBadges } from "@/components/high-demand";
 import { BackToMenu } from "@/components/menu-browser";
 import { AddMealForm } from "@/components/selection-controls";
 import { WhatsAppLink } from "@/components/whatsapp-link";
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function MealPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const catalog = getPublicCatalog();
   const meal = getMeal(slug);
   if (!meal) notFound();
   return <div className="container meal-detail-page">
@@ -26,6 +28,7 @@ export default async function MealPage({ params }: { params: Promise<{ slug: str
     <div className="meal-detail">
       <figure className={`detail-figure accent-${meal.accent}${!meal.image ? " no-photo" : meal.image.kind !== "illustration" ? " has-photo" : ""}`}><MealImage meal={meal} width={600} height={495} priority />{meal.image && <figcaption>{meal.image.kind === "illustration" ? "Original illustration, not actual food photography." : meal.image.alt}</figcaption>}</figure>
       <div className="detail-info">
+        <MealDetailBadges meal={meal} meals={catalog.meals} />
         <span className="eyebrow">{meal.category}{meal.diet !== "Not specified" ? ` · ${meal.diet}` : ""}{meal.isSample ? " · sample dish" : ""}</span><h1>{meal.name}</h1>{meal.description && <p>{meal.description}</p>}
         <p className="detail-price">{formatPrice(meal.price)}</p><p className="small-note">{meal.portion}</p>
         <AddMealForm meal={meal} />

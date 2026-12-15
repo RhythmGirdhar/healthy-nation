@@ -54,6 +54,8 @@
 .address { font-style: normal; font-weight: 600; color: var(--forest, #173f2c); margin-bottom: 14px; }
 .addressLink { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--forest, #173f2c); text-decoration: underline; text-decoration-color: var(--link-underline, #62be7c); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .addressLink:hover { color: var(--green, #277747); text-decoration-color: var(--green, #277747); }
+.hoursLine { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--forest, #173f2c); margin-bottom: 14px; }
+.hoursLine svg { color: var(--green, #277747); flex: 0 0 auto; }
 .contactCard p { line-height: 1.8; color: var(--muted, #57685d); max-width: 720px; margin-bottom: 20px; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .actions > a, .storyCopy > a { max-width: 100%; white-space: normal; line-height: 1.5; }

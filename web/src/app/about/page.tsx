@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Heart, ShieldCheck, Sprout } from "lucide-react";
+import { ArrowUpRight, Clock, Heart, ShieldCheck, Sprout } from "lucide-react";
 import { business } from "@/data/business";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import styles from "../content.module.css";
@@ -92,10 +92,14 @@ export default function AboutPage() {
             <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </address>
+        <p className={styles.hoursLine}>
+          <Clock size={17} aria-hidden="true" />
+          <span><strong>{business.orderingHours}.</strong> Drop by or message us on WhatsApp anytime!</span>
+        </p>
         <p>
           Browse the menu, pick your dishes or a meal plan, and send your
-          request on WhatsApp. The team will confirm availability, delivery, and
-          the final price with you directly.
+          request on WhatsApp. Even if you message outside kitchen hours, feel
+          free to write in and our team will reply as soon as we are back in.
         </p>
         <div className={styles.actions}>
           <Link href="/menu/" className="button">View menu</Link>

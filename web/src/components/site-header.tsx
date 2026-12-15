@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { business } from "@/data/business";
 import { useRequest } from "./request-provider";
 import { WhatsAppLink } from "./whatsapp-link";
 
@@ -53,7 +54,7 @@ export function SiteHeader({ isPreview }: { isPreview: boolean }) {
 
   return (
     <>
-      <div className="announcement">{isPreview ? "Sample menu · meal & plan selections are preview-only" : "Meal requests are confirmed directly with our team"}</div>
+      <div className="announcement">{isPreview ? "Sample menu · meal & plan selections are preview-only" : `${business.orderingHours} · Feel free to message us on WhatsApp anytime`}</div>
       <header className="site-header">
         <div className="header-inner">
           <Link href="/" className="site-brand" aria-label="Healthy Nation home" onClick={closeMenu}>

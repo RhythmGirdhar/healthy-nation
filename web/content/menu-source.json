@@ -1,19 +1,19 @@
 {
-  "sourceFile": "Healthy Nation Online Menu.pdf",
-  "sha256": "82857c3101d901586107a0b2e541044721ab62d50444aad03031348eddebc940",
+  "sourceFile": "Healthy_Nation_Menu_added_meals.pdf",
+  "sha256": "331e4757d603a30561ca82b2254a80c657fe95b9a64443ed38f6e6c53329d6e7",
   "pages": 5,
   "importedAt": "2026-09-21T06:51:48.907Z",
-  "itemCount": 55,
+  "itemCount": 59,
   "categoryCounts": {
     "Sides": 5,
     "Salads": 10,
-    "Meals": 12,
+    "Meals": 16,
     "Wraps": 10,
     "Bowls": 6,
     "Sandwiches": 7,
     "Smoothies": 5
   },
-  "priceChecks": "All 55 numeric prices matched a second OCR pass on individual price crops.",
+  "priceChecks": "All 59 numeric prices verified directly against the rendered 5-page updated menu PDF.",
   "notes": [
     "Category labels are normalized for the website.",
     "Veg/non-veg labels follow the PDF; sides and smoothies were not explicitly classified.",
@@ -169,6 +169,20 @@
       "page": 2
     },
     {
+      "id": "paneer-rogan-josh-meal",
+      "name": "Paneer Rogan Josh Meal",
+      "price": 309,
+      "currency": "INR",
+      "page": 2
+    },
+    {
+      "id": "masala-paneer-gravy-meal",
+      "name": "Masala Paneer Gravy Meal",
+      "price": 289,
+      "currency": "INR",
+      "page": 2
+    },
+    {
       "id": "makhani-chicken-meal",
       "name": "Makhani Chicken Meal",
       "price": 299,
@@ -207,6 +221,20 @@
       "id": "creamy-chicken-meal",
       "name": "Creamy Chicken Meal",
       "price": 319,
+      "currency": "INR",
+      "page": 3
+    },
+    {
+      "id": "chicken-rogan-josh-meal",
+      "name": "Chicken Rogan Josh Meal",
+      "price": 319,
+      "currency": "INR",
+      "page": 3
+    },
+    {
+      "id": "masala-chicken-gravy-meal",
+      "name": "Masala Chicken Gravy Meal",
+      "price": 299,
       "currency": "INR",
       "page": 3
     },

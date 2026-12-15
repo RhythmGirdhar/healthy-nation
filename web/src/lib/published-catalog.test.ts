@@ -63,10 +63,19 @@ describe("business-editable published configuration", () => {
       }
     }
     for (const meal of catalogData.meals) {
+      expect(meal.image, `${meal.name} should have a photo`).not.toBeNull();
       if (meal.image?.kind === "example-photo") {
         const photo = kitchenPhotos.find((entry) => entry.src === meal.image?.src);
         expect(photo, meal.name).toBeDefined();
         expect(meal.image.width, meal.name).toBe(photo?.width);
+      } else if (meal.image && meal.image.src.startsWith("/images/meals/")) {
+        for (const src of [meal.image.src, meal.image.src.replace(".webp", "-480.webp")]) {
+          const path = join(process.cwd(), "public", ...src.split("/"));
+          expect(statSync(path).size, src).toBeGreaterThan(0);
+          const bytes = readFileSync(path);
+          expect(bytes.toString("ascii", 0, 4), src).toBe("RIFF");
+          expect(bytes.toString("ascii", 8, 12), src).toBe("WEBP");
+        }
       }
     }
   });

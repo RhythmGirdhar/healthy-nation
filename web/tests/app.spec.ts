@@ -157,11 +157,13 @@ test("menu categories come from JSON and unprovided food facts are explicit", as
   for (const name of new Set(catalog.meals.map((meal) => meal.category))) {
     await expect(category.getByRole("option", { name, exact: true })).toHaveCount(1);
   }
-  const meal = catalog.meals.find((entry) => !entry.image && !entry.ingredients.length && !entry.allergens.length);
-  if (!meal) throw new Error("Expected an imported dish with unprovided photo and ingredients.");
+  const meal = catalog.meals.find((entry) => !entry.ingredients.length && !entry.allergens.length);
+  if (!meal) throw new Error("Expected an imported dish with unprovided ingredients and allergens.");
   await page.goto(`/menu/${meal.slug}/`);
   await expect(page.getByRole("combobox", { name: /meal option/i })).toHaveCount(0);
-  await expect(page.getByRole("img", { name: `${meal.name}: photo not provided` })).toBeVisible();
+  const image = page.locator(".detail-figure img");
+  await expect(image).toBeVisible();
+  expect(await image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
   await expect(page.getByRole("main")).toContainText("The supplied menu does not list ingredients");
   await expect(page.getByRole("main")).toContainText("does not mean the dish is allergen-free");
 });
@@ -410,4 +412,38 @@ test("the kitchen gallery hides file numbers and withdrawn photos; dish photos o
   const image = page.locator(".detail-figure img");
   await expect(image).toHaveAttribute("alt", meal.image!.alt);
   expect(await image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+});
+
+test("bestsellers filter, daily high-in-demand badges, monthly savings, and daily hours render cleanly", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.locator(".hero");
+  await expect(hero.getByRole("link", { name: /Check out meal plans/ })).toHaveAttribute("href", "/plans/");
+  await expect(hero.getByRole("link", { name: /See kitchen photos/ })).toHaveCount(0);
+  await expect(page.locator(".announcement")).toContainText("Open daily, 10 AM to 10 PM");
+  await expect(hero).toContainText("Open daily, 10 AM to 10 PM");
+
+  await page.goto("/menu/");
+  await expect(page.locator(".menu-grid .meal-card.is-high-demand")).toHaveCount(3);
+  await expect(page.locator(".menu-grid .badge-demand")).toHaveCount(3);
+  await page.getByRole("button", { name: /Bestsellers \(10\)/ }).click();
+  await expect(page).toHaveURL(/\/menu\/\?bestsellers=1$/);
+  await expect(page.locator(".menu-grid .meal-card.is-bestseller")).toHaveCount(10);
+  await expect(page.locator(".menu-grid .badge-bestseller")).toHaveCount(10);
+  await expect(page.locator(".menu-grid")).toContainText("Paneer Rogan Josh Meal");
+  await expect(page.locator(".menu-grid")).toContainText("Chicken Rogan Josh Meal");
+
+  await page.goto("/plans/");
+  await expect(page.locator(".savings-showcase")).toContainText("₹212/meal with free delivery, compared to ₹280+ a la carte");
+  const popularCard = page.locator(".plan-card.featured-plan");
+  await expect(popularCard).toHaveCount(1);
+  await expect(popularCard).toContainText("Monthly plan: two meals a day");
+  await expect(popularCard).toContainText("Most popular");
+  await expect(popularCard).toContainText("₹212/meal");
+  const weeklyCard = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Weekly plan" }) });
+  await expect(weeklyCard).toContainText("₹250/meal");
+  const upgrades = page.locator(".plans-custom-section");
+  await expect(upgrades).toContainText("150 g Protein Package");
+  await expect(upgrades).toContainText("₹6,670");
+  await expect(upgrades).toContainText("200 g Protein Package");
+  await expect(upgrades).toContainText("₹7,840");
 });
