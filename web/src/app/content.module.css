@@ -52,7 +52,7 @@
 .value p { color: var(--muted, #57685d); font-size: 16px; line-height: 1.8; margin: 0; }
 .contactCard { padding: 32px; border: 1px solid #c4d0bb; border-radius: 16px; background: #edf2e6; margin-top: 24px; }
 .address { font-style: normal; font-weight: 600; color: var(--forest, #173f2c); margin-bottom: 14px; }
-.addressLink { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--forest, #173f2c); text-decoration: underline; text-decoration-color: #6f8973; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.addressLink { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--forest, #173f2c); text-decoration: underline; text-decoration-color: var(--link-underline, #62be7c); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .addressLink:hover { color: var(--green, #277747); text-decoration-color: var(--green, #277747); }
 .contactCard p { line-height: 1.8; color: var(--muted, #57685d); max-width: 720px; margin-bottom: 20px; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
