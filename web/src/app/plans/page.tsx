@@ -147,7 +147,7 @@ export default function PlansPage() {
             <Clock size={16} aria-hidden="true" />
             <span><strong>{business.orderingHours}.</strong> Feel free to message us anytime on WhatsApp!</span>
           </p>
-          <WhatsAppLink message={PLAN_INQUIRY} className="button">Ask about a custom meal plan <span aria-hidden="true">↗</span></WhatsAppLink>
+          <WhatsAppLink message={PLAN_INQUIRY} className="button">Ask about a custom meal plan</WhatsAppLink>
         </div>
         <div className="upgrade-cards">
           <article className="upgrade-card">
