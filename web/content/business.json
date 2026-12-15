@@ -6,7 +6,8 @@
     "generalInquiriesEnabled": true,
     "offerRequestsEnabled": true
   },
-  "address": "Shop No. 33, Healthy Nation, Vijay Orovia, Hiranandani Estate",
+  "address": "Shop No. 33, Healthy Nation, Vijay Orovia, Hiranandani Estate, Thane West, Thane",
+  "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=Shop+No.+33%2C+Healthy+Nation%2C+Vijay+Orovia%2C+Hiranandani+Estate%2C+Thane+West%2C+Thane",
   "serviceArea": null,
   "orderingHours": null,
   "social": {

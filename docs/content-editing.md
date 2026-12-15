@@ -7,7 +7,7 @@
 The owner supplied the following facts:
 
 - Brand: **Healthy Nation**, with the supplied green-and-white logo.
-- Address: **Shop No. 33, Healthy Nation, Vijay Orovia, Hiranandani Estate**.
+- Address: **Shop No. 33, Healthy Nation, Vijay Orovia, Hiranandani Estate, Thane West, Thane**, with a Google Maps directions link (`mapsUrl`).
 - Public WhatsApp contact: **+91 91364 80813**.
 - Instagram: **@healthy.nation.in**. Use the supplied Google listing for customer reviews.
 

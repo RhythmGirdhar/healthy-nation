@@ -30,7 +30,12 @@ test("the café has a public address, contact and review links without a founder
   await expect(main).toContainText("love of cooking");
   await expect(main).not.toContainText(/Shivansh|Marriott|the cook behind/i);
   await expect(main.locator("address")).toHaveText(businessContent.address);
+  await expect(main.locator("address a")).toHaveAttribute("href", businessContent.mapsUrl);
+  await expect(main.getByRole("link", { name: /Google Maps/ })).toHaveAttribute("href", businessContent.mapsUrl);
   const footer = page.getByRole("contentinfo");
+  await expect(footer.locator("address")).toContainText(businessContent.address);
+  await expect(footer.locator("address a")).toHaveAttribute("href", businessContent.mapsUrl);
+  await expect(footer.getByRole("link", { name: /Google Maps/ })).toHaveAttribute("href", businessContent.mapsUrl);
   await expect(footer.getByRole("link", { name: /Instagram/ })).toHaveAttribute("href", businessContent.social.instagram);
   await expect(footer.getByRole("link", { name: /Google review/ })).toHaveAttribute("href", businessContent.social.google);
   await expect(main.locator('a[href^="tel:"]')).toHaveCount(0);

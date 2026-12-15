@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { business } from "@/data/business";
 import { WhatsAppDisclosure, WhatsAppLink, CATERING_INQUIRY } from "./whatsapp-link";
 
@@ -11,7 +12,19 @@ export function SiteFooter() {
         <nav className="footer-nav" aria-label="Footer navigation">
           <div><h2>Explore</h2><Link href="/menu/">The menu</Link><Link href="/kitchen/">Kitchen photos</Link><Link href="/plans/">Meal plans</Link><Link href="/about/">About us</Link></div>
           <div><h2>Let’s talk</h2><WhatsAppLink className="text-link">{business.phoneDisplay}</WhatsAppLink><Link href="/catering/">Corporate catering</Link><WhatsAppLink message={CATERING_INQUIRY} className="text-link">Ask about catering</WhatsAppLink></div>
-          <div><h2>Visit the café</h2><address>{business.address}</address>{business.social.instagram && <a href={business.social.instagram} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">Follow us on Instagram</a>}<a href={business.social.google} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">Visited us? Leave a Google review</a><Link href="/faq/">FAQs & information</Link><Link href="/request/">Review your request</Link></div>
+          <div>
+            <h2>Visit the café</h2>
+            <address>
+              <a href={business.mapsUrl} className="footer-address-link" target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">
+                <span>{business.address}</span>
+                <span className="link-hint">Get directions on Google Maps <ArrowUpRight size={15} aria-hidden="true" /></span>
+              </a>
+            </address>
+            {business.social.instagram && <a href={business.social.instagram} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">Follow us on Instagram <ArrowUpRight size={15} aria-hidden="true" /></a>}
+            <a href={business.social.google} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">Visited us? Leave a Google review <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <Link href="/faq/">FAQs & information</Link>
+            <Link href="/request/">Review your request</Link>
+          </div>
         </nav>
       </div>
       <div className="footer-bottom"><p>Healthy Nation · Flavorful, balanced everyday eating.</p><p>Delivery is included with meal plans. For individual orders, delivery charges depend on your area.</p></div>

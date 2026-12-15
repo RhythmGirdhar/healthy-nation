@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Heart, ShieldCheck, Sprout } from "lucide-react";
+import { ArrowUpRight, Heart, ShieldCheck, Sprout } from "lucide-react";
 import { business } from "@/data/business";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import styles from "../content.module.css";
 
 export const metadata: Metadata = {
   title: "About us",
-  description: "Healthy Nation began with a childhood love of cooking and a belief that nutritious, flavourful food should fit everyday life. Find our café at Vijay Orovia, Hiranandani Estate.",
+  description: "Healthy Nation began with a childhood love of cooking and a belief that nutritious, flavourful food should fit everyday life. Find our café at Vijay Orovia, Hiranandani Estate, Thane West, Thane.",
 };
 
 export default function AboutPage() {
@@ -86,7 +86,12 @@ export default function AboutPage() {
 
       <aside className={styles.contactCard}>
         <h2>Find the café</h2>
-        <address className={styles.address}>{business.address}</address>
+        <address className={styles.address}>
+          <a href={business.mapsUrl} className={styles.addressLink} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">
+            {business.address}
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+        </address>
         <p>
           Browse the menu, pick your dishes or a meal plan, and send your
           request on WhatsApp. The team will confirm availability, delivery, and
@@ -95,6 +100,10 @@ export default function AboutPage() {
         <div className={styles.actions}>
           <Link href="/menu/" className="button">View menu</Link>
           <WhatsAppLink className="button secondary">Chat with the team</WhatsAppLink>
+          <a href={business.mapsUrl} className="text-link" target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">
+            Get directions on Google Maps
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
         </div>
       </aside>
     </div>

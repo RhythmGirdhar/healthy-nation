@@ -6,6 +6,7 @@ type Business = {
   phoneDisplay: string;
   contact: ContactSettings;
   address: string;
+  mapsUrl: string;
   serviceArea: string | null;
   orderingHours: string | null;
   social: { instagram: string | null; google: string; facebook: string | null };
@@ -16,6 +17,9 @@ const content: Omit<Business, "phoneDisplay"> = businessContent;
 const phone = content.contact.phoneNumber;
 if (phone !== "" && !/^[1-9]\d{6,14}$/.test(phone)) {
   throw new Error("Invalid contact.phoneNumber in content/business.json: use international digits only, including the country code.");
+}
+if (!content.mapsUrl.startsWith("https://")) {
+  throw new Error("Invalid mapsUrl in content/business.json: use an https:// Google Maps URL.");
 }
 
 const phoneDisplay = /^91\d{10}$/.test(phone)
