@@ -13,6 +13,6 @@ export default function MenuPage() {
   return <div className="container menu-page">
     <header className="menu-intro"><span className="eyebrow">{catalog.isPreview ? "Sample dishes" : "Healthy Nation menu"}</span><h1>Find your next meal.</h1><p>Search dishes, explore our bestsellers, or add a favorite straight to your request.</p><p className="service-context">{catalog.isPreview ? "Sample dishes, not available offers. " : "Listed prices are shown below. "}{business.orderingHours}. Feel free to message us anytime to confirm availability, delivery timing and charges.</p><WhatsAppLink message={DELIVERY_INQUIRY} className="text-link">Check delivery availability</WhatsAppLink></header>
     <Suspense fallback={<MenuFallback meals={meals} />}><MenuBrowser meals={meals} /></Suspense>
-    <p className="small-note section-note">Veg/non-veg labels follow the supplied menu; unlabeled items are marked &quot;Not specified&quot;. Ingredients, allergens, serving sizes, and nutrition were not listed. Confirm these details before ordering.</p>
+    <p className="small-note section-note">Veg and Chicken &amp; Egg labels follow the supplied menu; unlabeled items are marked &quot;Not specified&quot;. Ingredients, allergens, serving sizes, and nutrition were not listed. Confirm these details before ordering.</p>
   </div>;
 }

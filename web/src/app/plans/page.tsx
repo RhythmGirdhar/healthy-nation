@@ -5,7 +5,7 @@ import { business } from "@/data/business";
 import { getPublicCatalog } from "@/lib/catalog";
 import { formatPrice } from "@/lib/format";
 import { SelectPlanButton } from "@/components/selection-controls";
-import { WhatsAppLink, PLAN_INQUIRY } from "@/components/whatsapp-link";
+import { WhatsAppLink, PLAN_INQUIRY, PROTEIN_150_INQUIRY, PROTEIN_200_INQUIRY } from "@/components/whatsapp-link";
 import { MealImage } from "@/components/meal-image";
 
 export const metadata: Metadata = {
@@ -24,6 +24,12 @@ export default function PlansPage() {
   const catalog = getPublicCatalog();
   const mealCount = catalog.meals.length;
   const orderingHours = business.orderingHours ?? "Open daily, 10 AM to 10 PM";
+  const orderedPlans = [
+    ...catalog.plans.filter((plan) => plan.featured),
+    ...catalog.plans.filter((plan) => !plan.featured && plan.id.startsWith("monthly-")),
+    ...catalog.plans.filter((plan) => !plan.featured && !plan.id.startsWith("monthly-")),
+  ];
+  const firstWeeklyId = orderedPlans.find((plan) => !plan.id.startsWith("monthly-"))?.id;
   return <>
     <section className="plans-hero-band">
       <div className="container">
@@ -89,13 +95,19 @@ export default function PlansPage() {
         <p>Every monthly plan drops your meal cost to <strong>₹212/meal</strong> with free delivery, saving ₹38/meal over weekly and ₹68+/meal over a la carte.</p>
       </div>
 
+      <nav className="plans-jump-links" aria-label="Jump to meal plan tiers">
+        <a href="#compare-plans-heading">Monthly plans</a>
+        {firstWeeklyId && <a href={`#plan-${firstWeeklyId}`}>Weekly plan</a>}
+        <a href="#protein-upgrades">Protein upgrades</a>
+      </nav>
+
       <div className="plan-grid">
-        {catalog.plans.map((plan) => {
+        {orderedPlans.map((plan) => {
           const perMeal = plan.price !== null && plan.meals > 0 ? Math.round(plan.price / plan.meals) : null;
           const isMonthly = plan.id.startsWith("monthly-");
           const badge = getPlanBadge(plan.id, plan.featured);
           return (
-            <article key={plan.id} className={`plan-card${isMonthly ? " monthly-plan" : ""}${plan.featured ? " featured-plan" : ""}`}>
+            <article key={plan.id} id={`plan-${plan.id}`} className={`plan-card${isMonthly ? " monthly-plan" : ""}${plan.featured ? " featured-plan" : ""}`}>
               <div className="plan-card-top">
                 <span className="eyebrow">{plan.eyebrow}</span>
                 <span className={`plan-tier-badge${plan.featured ? " is-popular" : isMonthly ? " is-savings" : ""}`}>{badge}</span>
@@ -134,7 +146,7 @@ export default function PlansPage() {
       })}</div>
     </div></section>}
 
-    <section className="container plans-custom-section" aria-labelledby="protein-upgrades-heading">
+    <section id="protein-upgrades" className="container plans-custom-section" aria-labelledby="protein-upgrades-heading">
       <div className="plans-custom-card">
         <div className="plans-custom-copy">
           <span className="eyebrow">Higher protein & customisations</span>
@@ -156,6 +168,7 @@ export default function PlansPage() {
             <p className="upgrade-price">₹6,670</p>
             <p className="upgrade-meta">₹257/meal · Free delivery included</p>
             <p className="upgrade-note">Extra lean paneer or chicken portion in every meal for 26 days.</p>
+            <WhatsAppLink message={PROTEIN_150_INQUIRY} className="button secondary compact upgrade-cta">Ask about 150 g plan</WhatsAppLink>
           </article>
           <article className="upgrade-card upgrade-card-pro">
             <span className="upgrade-tag">Monthly · 26 meals</span>
@@ -163,6 +176,7 @@ export default function PlansPage() {
             <p className="upgrade-price">₹7,840</p>
             <p className="upgrade-meta">₹302/meal · Free delivery included</p>
             <p className="upgrade-note">Maximum protein portion for strength goals, delivered free for 26 days.</p>
+            <WhatsAppLink message={PROTEIN_200_INQUIRY} className="button light compact upgrade-cta">Ask about 200 g plan</WhatsAppLink>
           </article>
         </div>
       </div>

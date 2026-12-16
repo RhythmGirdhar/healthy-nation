@@ -11,6 +11,10 @@ export const DELIVERY_INQUIRY =
   "Hi Healthy Nation! Before I choose a meal, could you confirm your delivery areas, ordering hours, delivery time, minimum order and delivery charges?";
 export const PLAN_INQUIRY =
   "Hi Healthy Nation! I'd like to customise a meal plan. Could you help me choose a package and arrange delivery?";
+export const PROTEIN_150_INQUIRY =
+  "Hi Healthy Nation! I'd like to ask about the Monthly 150 g Protein Package (₹6,670 for 26 meals, free delivery). Please confirm availability and how to get started. Thanks!";
+export const PROTEIN_200_INQUIRY =
+  "Hi Healthy Nation! I'd like to ask about the Monthly 200 g Protein Package (₹7,840 for 26 meals, free delivery). Please confirm availability and how to get started. Thanks!";
 
 export function WhatsAppLink({
   children = "Chat on WhatsApp",

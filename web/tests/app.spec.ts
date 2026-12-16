@@ -375,6 +375,14 @@ test("a failed menu check can be retried inside the readable single-scroll previ
 test("keyboard focus clears the fixed bars at narrow widths", async ({ page, request }) => {
   const catalog = parsePublicCatalog(await (await request.get("/catalog.json")).json());
   const meal = catalog.meals.find((entry) => entry.available)!;
+  await page.setViewportSize({ width: 390, height: 720 });
+  await page.goto(`/menu/${meal.slug}/`);
+  await expect(page.getByRole("complementary", { name: "Request quick action" })).toHaveCount(0);
+
+  await page.addInitScript((draft) => {
+    sessionStorage.setItem("healthy-nation:request:v2", JSON.stringify(draft));
+  }, { ...EMPTY_DRAFT, catalogRevision: catalog.publication.revision, items: [{ mealId: meal.id, quantity: 1, option: meal.options[0] }] });
+
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 720 });
     await page.goto(`/menu/${meal.slug}/`);
@@ -446,4 +454,70 @@ test("bestsellers filter, daily high-in-demand badges, monthly savings, and dail
   await expect(upgrades).toContainText("₹6,670");
   await expect(upgrades).toContainText("200 g Protein Package");
   await expect(upgrades).toContainText("₹7,840");
+});
+
+test("menu search handles fuzzy spelling like Perri for Peri Peri dishes", async ({ page }) => {
+  await page.goto("/menu/");
+  const search = page.getByRole("searchbox", { name: "Find a meal" });
+  await search.fill("Perri");
+  await expect(page).toHaveURL(/\/menu\/\?q=Perri$/);
+  await expect(page.locator(".menu-grid .meal-card")).toHaveCount(12);
+  await expect(page.locator(".menu-grid")).toContainText("Peri Peri Paneer Cheesy Bowl");
+  await expect(page.locator(".menu-grid")).toContainText("Peri Peri Chicken Wrap");
+
+  await search.fill("perri paner");
+  await expect(page.locator(".menu-grid .meal-card")).toHaveCount(5);
+  await expect(page.locator(".menu-grid")).toContainText("Peri Peri Paneer Meal");
+  await expect(page.locator(".menu-grid")).not.toContainText("Peri Peri Chicken Meal");
+});
+
+test("menu puts search above bestsellers, supports quick diet/demand pills, price sort, mobile bar toggle, and prioritized plans", async ({ page }) => {
+  await page.goto("/menu/");
+  const searchBox = await page.getByRole("searchbox", { name: "Find a meal" }).boundingBox();
+  const spotlightBox = await page.locator(".bestseller-spotlight").boundingBox();
+  expect(searchBox).not.toBeNull();
+  expect(spotlightBox).not.toBeNull();
+  expect(searchBox!.y).toBeLessThan(spotlightBox!.y);
+
+  await page.getByRole("button", { name: "Veg", exact: true }).click();
+  await expect(page).toHaveURL(/diet=Vegetarian/);
+  await expect(page.locator(".menu-grid .meal-card")).toHaveCount(24);
+
+  await page.getByRole("button", { name: "Chicken & Egg", exact: true }).click();
+  await expect(page).toHaveURL(/diet=Non-vegetarian/);
+  await expect(page.locator(".menu-grid .meal-card")).toHaveCount(25);
+
+  await page.getByRole("button", { name: "All", exact: true }).click();
+  await page.getByRole("button", { name: /High in Demand/ }).click();
+  await expect(page).toHaveURL(/demand=1/);
+  await expect(page.locator(".menu-grid .meal-card")).toHaveCount(3);
+
+  await page.getByRole("button", { name: "All dishes", exact: true }).click();
+  await page.locator("#menu-sort").selectOption("price-asc");
+  await expect(page).toHaveURL(/sort=price-asc/);
+  const ascPrices = await page.locator(".menu-grid .meal-price strong").allTextContents();
+  const toNumber = (text: string) => Number(text.replace(/[^0-9.]/g, ""));
+  expect(toNumber(ascPrices[0])).toBeLessThanOrEqual(toNumber(ascPrices[ascPrices.length - 1]));
+
+  await page.locator("#menu-sort").selectOption("price-desc");
+  await expect(page).toHaveURL(/sort=price-desc/);
+  const descPrices = await page.locator(".menu-grid .meal-price strong").allTextContents();
+  expect(toNumber(descPrices[0])).toBeGreaterThanOrEqual(toNumber(descPrices[descPrices.length - 1]));
+
+  if ((page.viewportSize()?.width ?? 0) <= 760) {
+    await expect(page.getByRole("complementary", { name: "Request quick action" })).toHaveCount(0);
+    await page.locator(".menu-grid .meal-card").first().getByRole("button", { name: /^Add .* to request$/ }).click();
+    await expect(page.getByRole("complementary", { name: "Request quick action" })).toBeVisible();
+  }
+
+  await page.goto("/plans/");
+  await expect(page.locator(".plan-grid .plan-card").first()).toContainText("Monthly plan: two meals a day");
+  const jumpNav = page.getByRole("navigation", { name: "Jump to meal plan tiers" });
+  await expect(jumpNav.getByRole("link", { name: "Monthly plans" })).toBeVisible();
+  await expect(jumpNav.getByRole("link", { name: "Weekly plan" })).toBeVisible();
+  await expect(jumpNav.getByRole("link", { name: "Protein upgrades" })).toBeVisible();
+  const protein150 = page.getByRole("link", { name: /Ask about 150 g plan/ });
+  const protein200 = page.getByRole("link", { name: /Ask about 200 g plan/ });
+  await expect(protein150).toHaveAttribute("href", /wa\.me\/.*150%20g%20Protein%20Package/);
+  await expect(protein200).toHaveAttribute("href", /wa\.me\/.*200%20g%20Protein%20Package/);
 });

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatPrice } from "@/lib/format";
+import { formatDietLabel, formatPrice } from "@/lib/format";
 import { isBestseller } from "@/lib/highlights";
 import type { Meal } from "@/lib/types";
 import { MealBadges } from "./high-demand";
@@ -16,7 +16,7 @@ export function MealCard({ meal, query = "", onNavigate, quickAdd = false, highD
       </div>
       <div className="meal-copy">
         <MealBadges bestseller={bestseller} highDemand={highDemand} />
-        <span className="meal-tag">{meal.diet === "Not specified" ? meal.category : meal.diet}{meal.isSample ? " · sample" : ""}</span>
+        <span className="meal-tag">{meal.diet === "Not specified" ? meal.category : formatDietLabel(meal.diet)}{meal.isSample ? " · sample" : ""}</span>
         <h3>{meal.name}</h3>
         {meal.description && <p className="meal-description">{meal.description}</p>}
         <div className="meal-price"><strong>{formatPrice(meal.price)}</strong><span>{meal.portion}</span></div>

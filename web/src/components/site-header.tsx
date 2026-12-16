@@ -87,16 +87,19 @@ export function MobileRequestBar() {
   const { draft } = useRequest();
   const pathname = usePathname();
   const count = activeCount(draft);
+  const onRequestPage = pathname.startsWith("/request");
+  const visible = count > 0 || (onRequestPage && (draft.purpose === "general" || draft.purpose === "catering"));
+  if (!visible) return null;
   return <aside className="mobile-request-bar" aria-label="Request quick action">
     <div><strong>Your request <span aria-label={`${count} selections in the active inquiry`}>{count}</span></strong><small>{{ meals: "Meal selection", plan: "Plan selection", general: "General question", catering: "Catering question" }[draft.purpose]}</small></div>
-    <Link className="button compact" href={pathname.startsWith("/request") ? "/request/#preview-message" : "/request/"} onClick={(event) => {
-      if (!pathname.startsWith("/request")) return;
+    <Link className="button compact" href={onRequestPage ? "/request/#preview-message" : "/request/"} onClick={(event) => {
+      if (!onRequestPage) return;
       const target = document.getElementById("preview-message");
       if (target instanceof HTMLButtonElement && !target.disabled) {
         event.preventDefault();
         target.scrollIntoView({ block: "center" });
         target.focus({ preventScroll: true });
       }
-    }}>{pathname.startsWith("/request") ? "Review message" : "Review request"} <span aria-hidden="true">↗</span></Link>
+    }}>{onRequestPage ? "Review message" : "Review request"} <span aria-hidden="true">↗</span></Link>
   </aside>;
 }
