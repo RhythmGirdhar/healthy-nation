@@ -4,13 +4,20 @@ import { business } from "@/data/business";
 import { getPublicCatalog } from "@/lib/catalog";
 import { isBestseller } from "@/lib/highlights";
 import { MealCard } from "@/components/meal-card";
+import { ReviewCarousel } from "@/components/review-carousel";
 import { WhatsAppLink, CATERING_INQUIRY, DELIVERY_INQUIRY } from "@/components/whatsapp-link";
 import { MealImage } from "@/components/meal-image";
 import { kitchenPhotos } from "@/data/kitchen";
+import { googleReviews } from "@/data/reviews";
 
 export default function HomePage() {
   const catalog = getPublicCatalog();
   const featured = catalog.meals.filter((meal) => meal.featured).slice(0, 3);
+  const listingRating = Number.isInteger(googleReviews.rating) ? `${googleReviews.rating}.0` : String(googleReviews.rating);
+  const quotedCount = googleReviews.reviews.length;
+  const reviewLead = quotedCount === googleReviews.reviewCount
+    ? `${listingRating} from ${googleReviews.reviewCount} Google reviews.`
+    : `${listingRating} from ${googleReviews.reviewCount} Google reviews. These ${quotedCount} quotes are complete. Read the rest on Google.`;
   const bestsellerCount = catalog.meals.filter(isBestseller).length;
   const hero = kitchenPhotos.find((photo) => photo.id === "kitchen-036") || kitchenPhotos.find((photo) => photo.category === "Bowls" && !featured.some((meal) => meal.image?.src === photo.src)) || kitchenPhotos[0];
   const gallery = ["Salads", "Wraps", "Meals"].map((category) => kitchenPhotos.find((photo) => photo.category === category)).filter((photo) => photo !== undefined);
@@ -48,6 +55,18 @@ export default function HomePage() {
       <div className="meal-grid">{featured.map((meal) => <MealCard key={meal.id} meal={meal} />)}</div>
       {catalog.isPreview && <p className="small-note section-note">Sample dishes, not an available menu. Recipes, dietary labels, portions, nutrition, availability, and pricing await confirmation.</p>}
     </section>
+          <section className="review-band" aria-labelledby="reviews-heading">
+            <div className="container review-band-inner">
+              <div className="review-intro">
+                <span className="eyebrow">Google reviews</span>
+                <h2 id="reviews-heading">Trusted by customers</h2>
+                <p>{reviewLead}</p>
+                <a className="text-link" href={googleReviews.sourceUrl} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">Read all {googleReviews.reviewCount} reviews on Google <span aria-hidden="true">↗</span></a>
+              </div>
+              <ReviewCarousel reviews={googleReviews.reviews} />
+              <p className="small-note">{googleReviews.dateNote}</p>
+            </div>
+          </section>
     <section className="container"><div className="how-panel" aria-labelledby="how-heading">
       <div><span className="eyebrow">Ordering through WhatsApp</span><h2 id="how-heading">How requests work</h2></div>
       <ol className="how-steps">

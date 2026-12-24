@@ -48,6 +48,27 @@ test("the café has a public address, contact and review links without a founder
   await expect(contactLink).toHaveAttribute("rel", /noopener/);
 });
 
+test("the home page quotes complete Google reviews and links to the full list", async ({ page }) => {
+  await page.goto("/");
+  const reviews = page.getByRole("region", { name: "Trusted by customers" });
+  await expect(reviews).toBeVisible();
+  await expect(reviews).toContainText("5.0 from 51 Google reviews");
+  await expect(reviews).toContainText("These 3 quotes are complete");
+  await expect(reviews.getByRole("link", { name: "Read all 51 reviews on Google" })).toHaveAttribute("href", /^https:\/\/www\.google\.com\/maps\/place\/Healthy\+Nation\//);
+  await expect(reviews.getByText("Pranav Dabir")).toBeVisible();
+  await expect(reviews.getByText(/Rogan Josh/)).toBeVisible();
+  await reviews.getByRole("button", { name: "Next review" }).click();
+  await expect(reviews.getByText("Raj T Hanchanale")).toBeVisible();
+  await expect(reviews.getByText("Pranav Dabir")).toHaveCount(0);
+  await reviews.getByRole("button", { name: "Next review" }).click();
+  await expect(reviews.getByText("Rishi Rajasekaran")).toBeVisible();
+  await expect(reviews.getByText(/Shivansh the owner/)).toBeVisible();
+  await reviews.getByRole("button", { name: "Previous review" }).click();
+  await expect(reviews.getByText("Raj T Hanchanale")).toBeVisible();
+  await reviews.getByRole("button", { name: "Show review by Pranav Dabir" }).click();
+  await expect(reviews.getByText(/Rogan Josh/)).toBeVisible();
+});
+
 test("public contact links use the supplied number without turning samples into orders", async ({ page }) => {
   await page.goto("/");
   const contacts = page.locator('a[href^="https://wa.me/"]');

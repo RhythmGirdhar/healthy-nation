@@ -15,6 +15,10 @@ These live in [`web/content/business.json`](../web/content/business.json). Edit 
 
 Keep the About page about the café and its love of cooking. Do not name the founder, restaurants or hotels, or add a founder portrait.
 
+## Google reviews
+
+Edit [reviews.json](../web/content/reviews.json) only with quotes copied from the Google listing. Keep the author name, star rating, and the date wording Google showed. Do not add a review, a rating, or a review count that you did not read on Google. If Google hides some reviews, quote only the complete ones and keep the link to the full list. Do not copy reviewer photos. A customer quote may name a person. That does not add a founder profile.
+
 Keep the original supplied logo under `assets/brand`. Web derivatives are separate assets.
 
 ## Meals and subscriptions
